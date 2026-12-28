@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>IDEG 2027 – prediction</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notebooks/association.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">IDEG 2027</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.slido.com">
+ <span class="menu-text">Ask a question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://notebooklm.google.com">
+ <span class="menu-text">NotebookLM</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com"><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+    <div class="container-fluid d-flex justify-content-between">
+      <h1 class="quarto-secondary-nav-title"></h1>
+      <button type="button" class="quarto-btn-toggle btn" aria-label="Show secondary navigation">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse sidebar-navigation docked overflow-auto">
+      <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">Workshop information</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">Welcome</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instructors.html" class="sidebar-item-text sidebar-link">Instructors</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../programme.html" class="sidebar-item-text sidebar-link">Programme</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preparation.html" class="sidebar-item-text sidebar-link">Before the workshop</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">Understanding the paper</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paper-critique.html" class="sidebar-item-text sidebar-link">1. Guided paper critique</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">Concepts &amp; practicals</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/association.html" class="sidebar-item-text sidebar-link">2. Association testing</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/prediction.html" class="sidebar-item-text sidebar-link active">3. Prediction</a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#prediction" id="toc-prediction" class="nav-link active" data-scroll-target="#prediction">3. Prediction</a>
+  <ul class="collapse">
+  <li><a href="#the-scientific-question" id="toc-the-scientific-question" class="nav-link" data-scroll-target="#the-scientific-question">The scientific question</a></li>
+  <li><a href="#study-design" id="toc-study-design" class="nav-link" data-scroll-target="#study-design">Study design</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#about-this-practical" id="toc-about-this-practical" class="nav-link" data-scroll-target="#about-this-practical">About this practical</a></li>
+  <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
+  <li><a href="#what-data-do-we-need" id="toc-what-data-do-we-need" class="nav-link" data-scroll-target="#what-data-do-we-need">1. What data do we need?</a>
+  <ul class="collapse">
+  <li><a href="#baseline-and-follow-up" id="toc-baseline-and-follow-up" class="nav-link" data-scroll-target="#baseline-and-follow-up">1.1 Baseline and follow-up</a></li>
+  <li><a href="#blood-methylation" id="toc-blood-methylation" class="nav-link" data-scroll-target="#blood-methylation">1.2 Blood methylation</a></li>
+  <li><a href="#match-the-records" id="toc-match-the-records" class="nav-link" data-scroll-target="#match-the-records">1.3 Match the records</a></li>
+  </ul></li>
+  <li><a href="#build-a-methylation-risk-score" id="toc-build-a-methylation-risk-score" class="nav-link" data-scroll-target="#build-a-methylation-risk-score">2. Build a methylation risk score</a>
+  <ul class="collapse">
+  <li><a href="#where-do-the-weights-come-from" id="toc-where-do-the-weights-come-from" class="nav-link" data-scroll-target="#where-do-the-weights-come-from">2.1 Where do the weights come from?</a></li>
+  <li><a href="#follow-one-participant" id="toc-follow-one-participant" class="nav-link" data-scroll-target="#follow-one-participant">2.2 Follow one participant</a></li>
+  <li><a href="#score-everyone" id="toc-score-everyone" class="nav-link" data-scroll-target="#score-everyone">2.3 Score everyone</a></li>
+  </ul></li>
+  <li><a href="#from-a-score-to-a-prediction" id="toc-from-a-score-to-a-prediction" class="nav-link" data-scroll-target="#from-a-score-to-a-prediction">3. From a score to a prediction</a></li>
+  <li><a href="#check-predictions-against-follow-up" id="toc-check-predictions-against-follow-up" class="nav-link" data-scroll-target="#check-predictions-against-follow-up">4. Check predictions against follow-up</a>
+  <ul class="collapse">
+  <li><a href="#is-there-a-risk-gradient" id="toc-is-there-a-risk-gradient" class="nav-link" data-scroll-target="#is-there-a-risk-gradient">4.1 Is there a risk gradient?</a></li>
+  <li><a href="#does-methylation-improve-prediction-beyond-bmi" id="toc-does-methylation-improve-prediction-beyond-bmi" class="nav-link" data-scroll-target="#does-methylation-improve-prediction-beyond-bmi">4.2 Does methylation improve prediction beyond BMI?</a></li>
+  </ul></li>
+  <li><a href="#return-to-wahl-et-al." id="toc-return-to-wahl-et-al." class="nav-link" data-scroll-target="#return-to-wahl-et-al.">5. Return to Wahl et al.</a></li>
+  <li><a href="#save-the-results" id="toc-save-the-results" class="nav-link" data-scroll-target="#save-the-results">6. Save the results</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<section id="prediction" class="level1">
+<h1>3. Prediction</h1>
+<p><em>From BMI-associated CpGs to future type 2 diabetes</em></p>
+<section id="the-scientific-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-scientific-question">The scientific question</h2>
+<p><strong>If two people have similar BMIs today, could their blood methylation profiles help us distinguish their future risk of type 2 diabetes (T2D)?</strong></p>
+<p>In the association practical, we measured BMI and methylation at the same visit. We found four CpGs that replicated. Imagine returning to those participants five years later. Everyone was free of diabetes at baseline. Some have since developed T2D.</p>
+<p>Our question has changed. We now use information available at the first visit to estimate who will develop T2D during follow-up. Keep this distinction in mind as we move from <strong>one result per CpG</strong> to <strong>one prediction per person</strong>.</p>
+<p><a href="https://doi.org/10.1038/nature20784">Read Wahl et al.&nbsp;(2017)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/">Full text and Figure 4</a></p>
+</section>
+<section id="study-design" class="level2">
+<h2 class="anchored" data-anchor-id="study-design">Study design</h2>
+<p>Wahl et al.&nbsp;asked whether 187 BMI-associated sentinel CpGs measured in blood predicted incident T2D in 2,664 LOLIPOP participants. Of these, 62 passed the single-marker multiple-testing threshold. The strongest association was at <strong>ABCG1</strong>.</p>
+<p>The researchers combined information across markers into a weighted methylation risk score (MRS). They reported a relative risk of 2.29 per standard deviation higher MRS in LOLIPOP (95% CI 2.06–2.55). The score association replicated in KORA. See Figure 4 and Supplementary Tables 23–24.</p>
+<blockquote class="blockquote">
+<p><strong>Think about it</strong></p>
+<p>A marker may reflect metabolic changes that have already begun. Could that make it useful for prediction even if changing the marker would have no effect on diabetes?</p>
+</blockquote>
+</section>
+<section id="learning-objectives" class="level2">
+<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>By the end of the practical, you should be able to:</p>
+<ul>
+<li>Distinguish baseline measurements from a follow-up outcome.</li>
+<li>Connect a CpG measurement, a prediction weight and a participant’s score.</li>
+<li>Interpret a risk gradient across score groups.</li>
+<li>Decide what methylation adds to a model that already includes BMI.</li>
+<li>Explain why a useful prediction does not establish causality.</li>
+</ul>
+</section>
+<section id="about-this-practical" class="level2">
+<h2 class="anchored" data-anchor-id="about-this-practical">About this practical</h2>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Wahl et al.</th>
+<th>Our simulation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starting markers</td>
+<td>187 sentinel CpGs</td>
+<td>Four replicated sites from Practical 2</td>
+</tr>
+<tr class="even">
+<td>Development</td>
+<td>LOLIPOP</td>
+<td>300 participants, D001–D300</td>
+</tr>
+<tr class="odd">
+<td>Independent assessment of T2D outcomes</td>
+<td>KORA</td>
+<td>300 participants, R001–R300</td>
+</tr>
+<tr class="even">
+<td>Endpoint</td>
+<td>Incident T2D</td>
+<td>New T2D within five years</td>
+</tr>
+<tr class="odd">
+<td>Evidence examined</td>
+<td>MRS association and replication</td>
+<td>Observed proportions, ranking and prediction error</td>
+</tr>
+</tbody>
+</table>
+<p>We reuse the simulated baseline measurements and add fictional follow-up outcomes. Assume complete follow-up. The five-year horizon, four-site model and performance measures are teaching choices. We skip the paper’s T2D marker screening step and estimate all four weights together. The simulated effect sizes are deliberately visible and have no clinical application.</p>
+</section>
+<section id="getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
+<p>Follow the worked examples here. Open the notebook to run the R code and complete the <strong>Your turn</strong> exercises.</p>
+<p><a href="https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/prediction.ipynb">Open in Google Colab</a></p>
+<p>Run the first R cell in a fresh session. It downloads the four input tables. You can start here without running the association notebook.</p>
+<div class="cell" data-outputid="f0e9c16d-494b-4846-d92b-e7e821dcc203" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Base R only</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>data_url <span class="ot">&lt;-</span> <span class="st">"https://konstanzetan.github.io/ideg-2027-workshop-s2/data/prediction_inputs.zip"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>archive <span class="ot">&lt;-</span> <span class="st">"prediction_inputs.zip"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>root <span class="ot">&lt;-</span> <span class="st">"prediction_data"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>expected <span class="ot">&lt;-</span> <span class="fu">file.path</span>(root, <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"development"</span>, <span class="st">"validation"</span>), <span class="at">each =</span> <span class="dv">2</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"participants.tsv"</span>, <span class="st">"methylation_beta.tsv"</span>), <span class="dv">2</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(archive)) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  tmp <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">".zip"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  status <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">download.file</span>(data_url, tmp, <span class="at">mode =</span> <span class="st">"wb"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                     <span class="at">error =</span> <span class="cf">function</span>(e) 1L)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (status <span class="sc">!=</span> <span class="dv">0</span> <span class="sc">||</span> <span class="sc">!</span><span class="fu">file.copy</span>(tmp, archive))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"Download failed. Upload prediction_inputs.zip in Files and rerun."</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlink</span>(tmp)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>entries <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">unzip</span>(archive, <span class="at">list =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>Name, <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">character</span>())</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">all</span>(expected <span class="sc">%in%</span> entries))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Delete the cached ZIP and check the published file or upload the backup."</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span>(archive, <span class="at">files =</span> expected, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">file.exists</span>(expected)))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">4</span>, <span class="at">width =</span> <span class="dv">88</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>teal <span class="ot">&lt;-</span> <span class="st">"#237B80"</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>navy <span class="ot">&lt;-</span> <span class="st">"#253E50"</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Ready — 4 input files"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(expected)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ready — 4 input files
+</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "prediction_data/development/participants.tsv"    
+[2] "prediction_data/development/methylation_beta.tsv"
+[3] "prediction_data/validation/participants.tsv"     
+[4] "prediction_data/validation/methylation_beta.tsv" </code></pre>
+</div>
+</div>
+</section>
+<section id="what-data-do-we-need" class="level2">
+<h2 class="anchored" data-anchor-id="what-data-do-we-need">1. What data do we need?</h2>
+<section id="baseline-and-follow-up" class="level3">
+<h3 class="anchored" data-anchor-id="baseline-and-follow-up">1.1 Baseline and follow-up</h3>
+<p>For each cohort, the participant table contains a row per person. Find D001 and decide which columns would have been available when the blood was drawn.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Meaning</th>
+<th>When available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sample_id</td>
+<td>Links blood and clinical records</td>
+<td>Baseline</td>
+</tr>
+<tr class="even">
+<td>age, sex, BMI</td>
+<td>Age in years, recorded sex and BMI in kg/m²</td>
+<td>Baseline</td>
+</tr>
+<tr class="odd">
+<td>T2D_5y</td>
+<td>1 if new T2D occurred within five years, 0 otherwise</td>
+<td>Follow-up</td>
+</tr>
+</tbody>
+</table>
+<p>A zero means no T2D during the observed period. It tells us nothing about year six.</p>
+<div class="cell" data-outputid="47705d0a-cbae-4dfd-e770-a612a354d636" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>read_people <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, group, <span class="st">"participants.tsv"</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">read_people</span>(<span class="st">"development"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(people)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(people<span class="sc">$</span>T2D_5y)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(people<span class="sc">$</span>T2D_5y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 6 × 5</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">age</th><th scope="col">sex</th><th scope="col">BMI</th><th scope="col">T2D_5y</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;int&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>D001</td><td>55.5</td><td>Female</td><td>29.25</td><td>0</td></tr>
+    <tr><th scope="row">2</th><td>D002</td><td>53.0</td><td>Female</td><td>34.09</td><td>0</td></tr>
+    <tr><th scope="row">3</th><td>D003</td><td>64.8</td><td>Male  </td><td>28.88</td><td>1</td></tr>
+    <tr><th scope="row">4</th><td>D004</td><td>47.5</td><td>Female</td><td>25.48</td><td>0</td></tr>
+    <tr><th scope="row">5</th><td>D005</td><td>72.6</td><td>Male  </td><td>31.84</td><td>0</td></tr>
+    <tr><th scope="row">6</th><td>D006</td><td>48.6</td><td>Male  </td><td>25.58</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>
+  0   1 
+219  81 </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+0.27
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Set the clock</strong></p>
+<p>A colleague offers you glucose measured at the five-year visit. Would you use it to predict T2D at baseline? What if the blood was drawn at baseline but assayed five years later? Explain which information would be available in practice.</p>
+</blockquote>
+<div class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your reasoning here as R comments.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Five-year glucose:</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Stored baseline sample:</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="blood-methylation" class="level3">
+<h3 class="anchored" data-anchor-id="blood-methylation">1.2 Blood methylation</h3>
+<p>The matrix has one row per CpG and one column per person. Here we retain just the four replicated CpGs from the previous practical. Compare D001’s measurement at CpG_001 with the earlier exercise.</p>
+<div class="cell" data-outputid="43c3880c-9044-4f53-f24b-7d39424b5870" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>read_beta <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>(<span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, group, <span class="st">"methylation_beta.tsv"</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">read_beta</span>(<span class="st">"development"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(M)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>M[, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>M[<span class="st">"CpG_001"</span>, <span class="st">"D001"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>4</li><li>300</li></ol>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A matrix: 4 × 5 of type dbl</caption>
+<thead>
+    <tr><th></th><th scope="col">D001</th><th scope="col">D002</th><th scope="col">D003</th><th scope="col">D004</th><th scope="col">D005</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">CpG_001</th><td>0.5485</td><td>0.6148</td><td>0.5018</td><td>0.4537</td><td>0.5289</td></tr>
+    <tr><th scope="row">CpG_002</th><td>0.5635</td><td>0.5359</td><td>0.5410</td><td>0.4537</td><td>0.4431</td></tr>
+    <tr><th scope="row">CpG_003</th><td>0.4258</td><td>0.4793</td><td>0.4338</td><td>0.3942</td><td>0.4595</td></tr>
+    <tr><th scope="row">CpG_004</th><td>0.5460</td><td>0.4438</td><td>0.4997</td><td>0.5141</td><td>0.4756</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+0.548546
+</div>
+</div>
+</section>
+<section id="match-the-records" class="level3">
+<h3 class="anchored" data-anchor-id="match-the-records">1.3 Match the records</h3>
+<p>We transpose the matrix so each row describes a person. Matching by identifier protects against an accidental change in sample order. We use the same function for both groups.</p>
+<div class="cell" data-outputid="fdb29899-2cd5-4983-e5ca-273844add7e1" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"CpG_%03d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>assemble <span class="ot">&lt;-</span> <span class="cf">function</span>(ph, mat) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(ph), <span class="sc">!</span><span class="fu">anyDuplicated</span>(ph<span class="sc">$</span>sample_id),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>            <span class="sc">!</span><span class="fu">anyDuplicated</span>(<span class="fu">colnames</span>(mat)), <span class="sc">!</span><span class="fu">anyDuplicated</span>(<span class="fu">rownames</span>(mat)),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="fu">setequal</span>(ph<span class="sc">$</span>sample_id, <span class="fu">colnames</span>(mat)), <span class="fu">setequal</span>(sites, <span class="fu">rownames</span>(mat)),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>            <span class="fu">all</span>(<span class="fu">is.finite</span>(mat)), <span class="fu">all</span>(mat <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> mat <span class="sc">&lt;=</span> <span class="dv">1</span>),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            <span class="fu">all</span>(ph<span class="sc">$</span>T2D_5y <span class="sc">%in%</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">t</span>(mat[sites, ph<span class="sc">$</span>sample_id, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">rownames</span>(x), ph<span class="sc">$</span>sample_id))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(ph, x, <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>dev <span class="ot">&lt;-</span> <span class="fu">assemble</span>(people, M)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>val <span class="ot">&lt;-</span> <span class="fu">assemble</span>(<span class="fu">read_people</span>(<span class="st">"validation"</span>), <span class="fu">read_beta</span>(<span class="st">"validation"</span>))</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">any</span>(dev<span class="sc">$</span>sample_id <span class="sc">%in%</span> val<span class="sc">$</span>sample_id))</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dev, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 3 × 9</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">age</th><th scope="col">sex</th><th scope="col">BMI</th><th scope="col">T2D_5y</th><th scope="col">CpG_001</th><th scope="col">CpG_002</th><th scope="col">CpG_003</th><th scope="col">CpG_004</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>D001</td><td>55.5</td><td>Female</td><td>29.25</td><td>0</td><td>0.5485</td><td>0.5635</td><td>0.4258</td><td>0.5460</td></tr>
+    <tr><th scope="row">2</th><td>D002</td><td>53.0</td><td>Female</td><td>34.09</td><td>0</td><td>0.6148</td><td>0.5359</td><td>0.4793</td><td>0.4438</td></tr>
+    <tr><th scope="row">3</th><td>D003</td><td>64.8</td><td>Male  </td><td>28.88</td><td>1</td><td>0.5018</td><td>0.5410</td><td>0.4338</td><td>0.4997</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="build-a-methylation-risk-score" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-methylation-risk-score">2. Build a methylation risk score</h2>
+<section id="where-do-the-weights-come-from" class="level3">
+<h3 class="anchored" data-anchor-id="where-do-the-weights-come-from">2.1 Where do the weights come from?</h3>
+<p>The earlier EWAS coefficient described a difference in <strong>BMI</strong>. Reusing it as a diabetes prediction weight would answer the wrong question. We now estimate weights using the <strong>T2D outcome</strong> in the development cohort.</p>
+<p>We fit two logistic regression models. Both use age, sex and BMI. One also includes the four blood CpGs. Each CpG coefficient describes a change in log odds for a one-unit difference in methylation, holding the other model variables fixed. The sign indicates the direction of its contribution. We leave the validation outcomes untouched until evaluation.</p>
+<div class="cell" data-outputid="1a387e6b-a085-4173-dd5f-1d9003baf2f9" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>clinical <span class="ot">&lt;-</span> <span class="fu">glm</span>(T2D_5y <span class="sc">~</span> age <span class="sc">+</span> sex <span class="sc">+</span> BMI, <span class="at">data =</span> dev, <span class="at">family =</span> <span class="fu">binomial</span>())</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>full <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="fu">reformulate</span>(<span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"BMI"</span>, sites), <span class="at">response =</span> <span class="st">"T2D_5y"</span>),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> dev, <span class="at">family =</span> <span class="fu">binomial</span>())</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">coef</span>(full)[sites]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(clinical<span class="sc">$</span>converged, full<span class="sc">$</span>converged, <span class="fu">all</span>(<span class="fu">is.finite</span>(w)))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">cpg_id =</span> sites, <span class="at">weight =</span> <span class="fu">unname</span>(w),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                      <span class="at">log_odds_per_10pp =</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="fu">unname</span>(w))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>weights</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 3</caption>
+<thead>
+    <tr><th scope="col">cpg_id</th><th scope="col">weight</th><th scope="col">log_odds_per_10pp</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>CpG_001</td><td> 9.784</td><td> 0.9784</td></tr>
+    <tr><td>CpG_002</td><td>-3.219</td><td>-0.3219</td></tr>
+    <tr><td>CpG_003</td><td> 4.384</td><td> 0.4384</td></tr>
+    <tr><td>CpG_004</td><td>-2.641</td><td>-0.2641</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="follow-one-participant" class="level3">
+<h3 class="anchored" data-anchor-id="follow-one-participant">2.2 Follow one participant</h3>
+<p>For each CpG, multiply the participant’s methylation beta value by the corresponding weight. Add the four contributions to obtain the raw MRS. A negative weight means higher methylation at that site lowers the score, conditional on the other measurements.</p>
+<p>Look at R001. Which site contributes the largest positive term?</p>
+<div class="cell" data-outputid="e6b126b6-7e79-4519-963c-f1148bbb8b88" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>contributions <span class="ot">&lt;-</span> <span class="cf">function</span>(id) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(id) <span class="sc">==</span> <span class="dv">1</span>, id <span class="sc">%in%</span> val<span class="sc">$</span>sample_id)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">unlist</span>(val[val<span class="sc">$</span>sample_id <span class="sc">==</span> id, sites], <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">cpg_id =</span> sites, <span class="at">methylation =</span> x, <span class="at">weight =</span> <span class="fu">unname</span>(w),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">contribution =</span> x <span class="sc">*</span> <span class="fu">unname</span>(w))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>example <span class="ot">&lt;-</span> <span class="fu">contributions</span>(<span class="st">"R001"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>example</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(example<span class="sc">$</span>contribution)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 4</caption>
+<thead>
+    <tr><th scope="col">cpg_id</th><th scope="col">methylation</th><th scope="col">weight</th><th scope="col">contribution</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>CpG_001</td><td>0.5502</td><td> 9.784</td><td> 5.384</td></tr>
+    <tr><td>CpG_002</td><td>0.4009</td><td>-3.219</td><td>-1.291</td></tr>
+    <tr><td>CpG_003</td><td>0.3675</td><td> 4.384</td><td> 1.611</td></tr>
+    <tr><td>CpG_004</td><td>0.4042</td><td>-2.641</td><td>-1.068</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+4.63662480146393
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Change one measurement</strong></p>
+<p>Run the example for R002. If methylation at CpG_002 were 10 percentage points higher, how much would its score change with the other values fixed? Use the weight to predict the direction first. This is a calculation about the model, not an intervention.</p>
+</blockquote>
+<div class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use contributions("R002") to inspect the four terms.</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the score difference for a 0.10 increase at CpG_002.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="score-everyone" class="level3">
+<h3 class="anchored" data-anchor-id="score-everyone">2.3 Score everyone</h3>
+<p>The MRS is the methylation part of the full model. It can be negative or greater than one. To make scores comparable, express them in standard deviations (SD) relative to the development group. We use that same reference for the validation group.</p>
+<div class="cell" data-outputid="e8d6a9fa-f1fa-490a-b0a3-2f55859935c8" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>raw_score <span class="ot">&lt;-</span> <span class="cf">function</span>(d) <span class="fu">drop</span>(<span class="fu">as.matrix</span>(d[, sites]) <span class="sc">%*%</span> w[sites])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ref <span class="ot">&lt;-</span> <span class="fu">raw_score</span>(dev)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>standardise <span class="ot">&lt;-</span> <span class="cf">function</span>(x) (x <span class="sc">-</span> <span class="fu">mean</span>(ref)) <span class="sc">/</span> <span class="fu">sd</span>(ref)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>dev<span class="sc">$</span>mrs_z <span class="ot">&lt;-</span> <span class="fu">standardise</span>(ref)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>val<span class="sc">$</span>mrs_z <span class="ot">&lt;-</span> <span class="fu">standardise</span>(<span class="fu">raw_score</span>(val))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">unname</span>(<span class="fu">raw_score</span>(val)[<span class="dv">1</span>]), <span class="fu">sum</span>(example<span class="sc">$</span>contribution))))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(val[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"BMI"</span>, <span class="st">"mrs_z"</span>)])</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(val<span class="sc">$</span>mrs_z, <span class="at">breaks =</span> <span class="dv">16</span>, <span class="at">col =</span> teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"MRS (SD from development mean)"</span>, <span class="at">main =</span> <span class="st">"Validation cohort"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> navy, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 6 × 3</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">BMI</th><th scope="col">mrs_z</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>R001</td><td>31.62</td><td> 0.3908</td></tr>
+    <tr><th scope="row">2</th><td>R002</td><td>33.89</td><td> 1.6359</td></tr>
+    <tr><th scope="row">3</th><td>R003</td><td>26.43</td><td>-0.2797</td></tr>
+    <tr><th scope="row">4</th><td>R004</td><td>29.63</td><td>-0.1162</td></tr>
+    <tr><th scope="row">5</th><td>R005</td><td>31.58</td><td> 0.8246</td></tr>
+    <tr><th scope="row">6</th><td>R006</td><td>32.14</td><td> 0.5524</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<p><img src="prediction_files/figure-html/cell-10-output-2.png" class="img-fluid"></p>
+</div>
+</div>
+<p><strong>Key takeaway.</strong> A score of +1 means one development-cohort SD above its mean. It does not mean a probability of 100% or a doubling of risk.</p>
+</section>
+</section>
+<section id="from-a-score-to-a-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-score-to-a-prediction">3. From a score to a prediction</h2>
+<p>The full model combines the MRS with age, sex, BMI and an intercept. It transforms their sum into a probability between zero and one. Both models are now fixed. We use them to predict outcomes for the validation group without fitting them again.</p>
+<div class="cell" data-outputid="15c90506-a466-415a-ff57-eb5cd58e5fa8" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> val[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"BMI"</span>, <span class="st">"mrs_z"</span>)]</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>p_clinical <span class="ot">&lt;-</span> <span class="fu">predict</span>(clinical, <span class="at">newdata =</span> val, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>p_full <span class="ot">&lt;-</span> <span class="fu">predict</span>(full, <span class="at">newdata =</span> val, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pred)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare two people of the same recorded sex with similar BMI and age</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>peers <span class="ot">&lt;-</span> <span class="fu">subset</span>(pred, sex <span class="sc">==</span> pred<span class="sc">$</span>sex[<span class="dv">1</span>] <span class="sc">&amp;</span> <span class="fu">abs</span>(BMI <span class="sc">-</span> pred<span class="sc">$</span>BMI[<span class="dv">1</span>]) <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">&amp;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>                <span class="fu">abs</span>(age <span class="sc">-</span> pred<span class="sc">$</span>age[<span class="dv">1</span>]) <span class="sc">&lt;=</span> <span class="dv">5</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>peers[<span class="fu">order</span>(peers<span class="sc">$</span>mrs_z), ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 6 × 7</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">age</th><th scope="col">sex</th><th scope="col">BMI</th><th scope="col">mrs_z</th><th scope="col">p_clinical</th><th scope="col">p_full</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>R001</td><td>55.6</td><td>Female</td><td>31.62</td><td> 0.3908</td><td>0.3519</td><td>0.2767</td></tr>
+    <tr><th scope="row">2</th><td>R002</td><td>55.3</td><td>Female</td><td>33.89</td><td> 1.6359</td><td>0.5261</td><td>0.6884</td></tr>
+    <tr><th scope="row">3</th><td>R003</td><td>45.6</td><td>Male  </td><td>26.43</td><td>-0.2797</td><td>0.1523</td><td>0.1511</td></tr>
+    <tr><th scope="row">4</th><td>R004</td><td>56.8</td><td>Male  </td><td>29.63</td><td>-0.1162</td><td>0.3876</td><td>0.2724</td></tr>
+    <tr><th scope="row">5</th><td>R005</td><td>48.3</td><td>Female</td><td>31.58</td><td> 0.8246</td><td>0.3141</td><td>0.3535</td></tr>
+    <tr><th scope="row">6</th><td>R006</td><td>45.1</td><td>Male  </td><td>32.14</td><td> 0.5524</td><td>0.5219</td><td>0.4361</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 18 × 7</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">age</th><th scope="col">sex</th><th scope="col">BMI</th><th scope="col">mrs_z</th><th scope="col">p_clinical</th><th scope="col">p_full</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">153</th><td>R153</td><td>55.9</td><td>Female</td><td>30.00</td><td>-1.30607</td><td>0.2462</td><td>0.03745</td></tr>
+    <tr><th scope="row">44</th><td>R044</td><td>60.4</td><td>Female</td><td>32.21</td><td>-0.95448</td><td>0.4208</td><td>0.07488</td></tr>
+    <tr><th scope="row">160</th><td>R160</td><td>53.2</td><td>Female</td><td>30.21</td><td>-0.13194</td><td>0.2478</td><td>0.14206</td></tr>
+    <tr><th scope="row">207</th><td>R207</td><td>54.7</td><td>Female</td><td>32.92</td><td>-0.03011</td><td>0.4460</td><td>0.19305</td></tr>
+    <tr><th scope="row">227</th><td>R227</td><td>59.8</td><td>Female</td><td>31.91</td><td> 0.24136</td><td>0.3947</td><td>0.26528</td></tr>
+    <tr><th scope="row">182</th><td>R182</td><td>54.0</td><td>Female</td><td>31.56</td><td> 0.27013</td><td>0.3398</td><td>0.23811</td></tr>
+    <tr><th scope="row">1</th><td>R001</td><td>55.6</td><td>Female</td><td>31.62</td><td> 0.39078</td><td>0.3519</td><td>0.27667</td></tr>
+    <tr><th scope="row">232</th><td>R232</td><td>59.8</td><td>Female</td><td>31.42</td><td> 0.41188</td><td>0.3581</td><td>0.30244</td></tr>
+    <tr><th scope="row">19</th><td>R019</td><td>52.0</td><td>Female</td><td>31.66</td><td> 0.45752</td><td>0.3372</td><td>0.27503</td></tr>
+    <tr><th scope="row">198</th><td>R198</td><td>58.3</td><td>Female</td><td>31.31</td><td> 0.54071</td><td>0.3428</td><td>0.32765</td></tr>
+    <tr><th scope="row">35</th><td>R035</td><td>57.3</td><td>Female</td><td>32.85</td><td> 0.72526</td><td>0.4544</td><td>0.40203</td></tr>
+    <tr><th scope="row">65</th><td>R065</td><td>53.8</td><td>Female</td><td>30.27</td><td> 0.86096</td><td>0.2538</td><td>0.37642</td></tr>
+    <tr><th scope="row">294</th><td>R294</td><td>54.4</td><td>Female</td><td>31.73</td><td> 0.88807</td><td>0.3540</td><td>0.41395</td></tr>
+    <tr><th scope="row">84</th><td>R084</td><td>55.7</td><td>Female</td><td>30.24</td><td> 0.90448</td><td>0.2598</td><td>0.40129</td></tr>
+    <tr><th scope="row">32</th><td>R032</td><td>58.0</td><td>Female</td><td>30.49</td><td> 0.92411</td><td>0.2854</td><td>0.42679</td></tr>
+    <tr><th scope="row">142</th><td>R142</td><td>54.2</td><td>Female</td><td>31.08</td><td> 1.25703</td><td>0.3074</td><td>0.51818</td></tr>
+    <tr><th scope="row">154</th><td>R154</td><td>59.8</td><td>Female</td><td>31.48</td><td> 1.34430</td><td>0.3625</td><td>0.59005</td></tr>
+    <tr><th scope="row">58</th><td>R058</td><td>54.7</td><td>Female</td><td>30.83</td><td> 1.36792</td><td>0.2929</td><td>0.55235</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Compare two people</strong></p>
+<p>Choose the lowest and highest scores in the displayed group. Which person has the higher predicted probability under each model? How closely are they matched on age and BMI? Why might two people with similar BMI have different blood methylation profiles?</p>
+</blockquote>
+<div class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select two rows from peers and compare p_clinical with p_full.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiply probabilities by 100 to report percentages.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="check-predictions-against-follow-up" class="level2">
+<h2 class="anchored" data-anchor-id="check-predictions-against-follow-up">4. Check predictions against follow-up</h2>
+<section id="is-there-a-risk-gradient" class="level3">
+<h3 class="anchored" data-anchor-id="is-there-a-risk-gradient">4.1 Is there a risk gradient?</h3>
+<p>Now reveal the validation outcomes. We use the development MRS quartiles as fixed cut points. The four validation groups can therefore contain different numbers of people.</p>
+<p>Read each row as a group of people. Compare how many developed T2D with how many were followed. Compare the observed percentage with the group’s average full-model prediction.</p>
+<div class="cell" data-outputid="0b9b21a9-da38-4472-cf98-a202fb7e2fa9" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>T2D_5y <span class="ot">&lt;-</span> val<span class="sc">$</span>T2D_5y</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>cuts <span class="ot">&lt;-</span> <span class="fu">quantile</span>(dev<span class="sc">$</span>mrs_z, <span class="fu">c</span>(.<span class="dv">25</span>, .<span class="dv">5</span>, .<span class="dv">75</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">cut</span>(pred<span class="sc">$</span>mrs_z, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, cuts, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">paste0</span>(<span class="st">"Q"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(pred, pred<span class="sc">$</span>group), <span class="cf">function</span>(d) {</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">group =</span> <span class="fu">as.character</span>(d<span class="sc">$</span>group[<span class="dv">1</span>]), <span class="at">n =</span> <span class="fu">nrow</span>(d), <span class="at">cases =</span> <span class="fu">sum</span>(d<span class="sc">$</span>T2D_5y),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">observed_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(d<span class="sc">$</span>T2D_5y), <span class="at">predicted_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(d<span class="sc">$</span>p_full))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(groups) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>groups</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>bars <span class="ot">&lt;-</span> <span class="fu">barplot</span>(groups<span class="sc">$</span>observed_pct, <span class="at">names.arg =</span> groups<span class="sc">$</span>group,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>                <span class="at">col =</span> teal, <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                <span class="at">main =</span> <span class="st">"Five-year T2D by methylation score"</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">xlab =</span> <span class="st">"MRS group (low to high)"</span>, <span class="at">ylab =</span> <span class="st">"Participants (%)"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="fu">as.numeric</span>(bars), groups<span class="sc">$</span>predicted_pct, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> navy, <span class="at">cex =</span> <span class="fl">1.4</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"Observed"</span>, <span class="st">"Mean prediction"</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">19</span>),</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(teal, navy), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 5</caption>
+<thead>
+    <tr><th scope="col">group</th><th scope="col">n</th><th scope="col">cases</th><th scope="col">observed_pct</th><th scope="col">predicted_pct</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>Q1</td><td>83</td><td> 3</td><td> 3.614</td><td> 3.594</td></tr>
+    <tr><td>Q2</td><td>81</td><td>12</td><td>14.815</td><td>13.130</td></tr>
+    <tr><td>Q3</td><td>66</td><td>23</td><td>34.848</td><td>30.066</td></tr>
+    <tr><td>Q4</td><td>70</td><td>51</td><td>72.857</td><td>63.417</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<p><img src="prediction_files/figure-html/cell-13-output-2.png" class="img-fluid"></p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Read the figure</strong></p>
+<p>Calculate the difference in observed percentages between Q4 and Q1. In which group is the gap between predicted and observed percentages largest? Report the direction in percentage points. Would you expect this exact gap in another sample?</p>
+</blockquote>
+<div class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use groups$observed_pct and groups$predicted_pct.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Q4 minus Q1:</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Predicted minus observed within each group:</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="does-methylation-improve-prediction-beyond-bmi" class="level3">
+<h3 class="anchored" data-anchor-id="does-methylation-improve-prediction-beyond-bmi">4.2 Does methylation improve prediction beyond BMI?</h3>
+<p>A steep gradient across MRS groups could arise because the CpGs already track BMI. To ask whether methylation adds information, compare both models in the <strong>same validation participants</strong>.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Question</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AUC</td>
+<td>How often does a person who develops T2D rank above a person who does not?</td>
+<td>Higher is better. Ties count half.</td>
+</tr>
+<tr class="even">
+<td>Brier score</td>
+<td>How far are the predicted probabilities from the observed 0/1 outcomes, on average, after squaring the errors?</td>
+<td>Lower is better.</td>
+</tr>
+<tr class="odd">
+<td>Mean predicted vs observed percentage</td>
+<td>Does the model get the overall event frequency right?</td>
+<td>A smaller gap is better. Agreement overall can hide subgroup errors.</td>
+</tr>
+</tbody>
+</table>
+<p>A model can rank people well while underestimating their probabilities. Look back at the dots and bars in the highest MRS group.</p>
+<div class="cell" data-outputid="386ed7bf-8516-45e7-fa7a-c7d96f63d416" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>evaluate <span class="ot">&lt;-</span> <span class="cf">function</span>(label, y, p) {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  n1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(y <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  n0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(y <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(n1 <span class="sc">&gt;</span> <span class="dv">0</span>, n0 <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">all</span>(p <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> p <span class="sc">&lt;=</span> <span class="dv">1</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  auc <span class="ot">&lt;-</span> (<span class="fu">sum</span>(<span class="fu">rank</span>(p)[y <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> n1 <span class="sc">*</span> (n1 <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> (n1 <span class="sc">*</span> n0)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> label, <span class="at">AUC =</span> auc, <span class="at">Brier =</span> <span class="fu">mean</span>((y <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">predicted_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(p), <span class="at">observed_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(y))</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>performance <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate</span>(<span class="st">"Age, sex, BMI"</span>, pred<span class="sc">$</span>T2D_5y, pred<span class="sc">$</span>p_clinical),</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">evaluate</span>(<span class="st">"Age, sex, BMI + methylation"</span>, pred<span class="sc">$</span>T2D_5y, pred<span class="sc">$</span>p_full)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>performance</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 5</caption>
+<thead>
+    <tr><th scope="col">model</th><th scope="col">AUC</th><th scope="col">Brier</th><th scope="col">predicted_pct</th><th scope="col">observed_pct</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>Age, sex, BMI              </td><td>0.8611</td><td>0.1419</td><td>26.50</td><td>29.67</td></tr>
+    <tr><td>Age, sex, BMI + methylation</td><td>0.8753</td><td>0.1298</td><td>25.95</td><td>29.67</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Think about it — Would you request a methylation assay?</strong></p>
+<p>Compare the two AUCs. How large is the gain over measurements already available in clinic? Before deciding whether to add the assay, what would you want to know about reproducibility, cost, calibration and who would benefit?</p>
+</blockquote>
+<p><strong>Interpretation limit.</strong> These are point estimates from 300 simulated validation participants. We have not estimated uncertainty around the differences. The validation participants were also used to replicate BMI associations in Practical 2. Their T2D outcomes were held out of model fitting, but a completely new cohort would provide a stronger test of the full workflow.</p>
+</section>
+</section>
+<section id="return-to-wahl-et-al." class="level2">
+<h2 class="anchored" data-anchor-id="return-to-wahl-et-al.">5. Return to Wahl et al.</h2>
+<p>Revisit Figure 4 in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/">paper</a>. The authors examined MRS groups within categories of adiposity. Our graph pools the entire validation cohort. Why might a comparison within BMI categories help interpret the gradient?</p>
+<p>The paper’s relative risk per SD, our model’s log-odds coefficients, and the AUC answer different questions. Do not compare their numerical values directly.</p>
+<blockquote class="blockquote">
+<p><strong>Your turn — Write the conclusion</strong></p>
+<p>Write two sentences. First, compare the lowest and highest score groups using the observed percentages. Then state what adding methylation changed relative to the clinical model. Include one reason for caution.</p>
+</blockquote>
+<p><strong>Bridge to causal inference.</strong> Consider three explanations. Adiposity could change methylation, early metabolic changes could affect both methylation and later diabetes, or methylation could contribute to disease. Which explanations can a baseline measurement alone rule out? What other study design would help?</p>
+</section>
+<section id="save-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="save-the-results">6. Save the results</h2>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output table</th>
+<th>One row represents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>prediction_weights.tsv</td>
+<td>One CpG and its fitted weight</td>
+</tr>
+<tr class="even">
+<td>participant_predictions.tsv</td>
+<td>One validation participant, both probabilities and observed outcome</td>
+</tr>
+<tr class="odd">
+<td>score_groups.tsv</td>
+<td>One MRS group and its event frequency</td>
+</tr>
+<tr class="even">
+<td>model_performance.tsv</td>
+<td>One prediction model</td>
+</tr>
+</tbody>
+</table>
+<p>The weights file describes only the methylation component. The complete fitted models and scaling information are stored separately in an RDS file.</p>
+<div class="cell" data-outputid="cd308bb6-5169-46d2-b6e8-7fda45c288e5" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="st">"prediction_results"</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(out, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>save_table <span class="ot">&lt;-</span> <span class="cf">function</span>(d, name) {</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.table</span>(d, <span class="fu">file.path</span>(out, name), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">quote =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(weights, <span class="st">"prediction_weights.tsv"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(pred, <span class="st">"participant_predictions.tsv"</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(groups, <span class="st">"score_groups.tsv"</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(performance, <span class="st">"model_performance.tsv"</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">clinical =</span> clinical, <span class="at">full =</span> full, <span class="at">sites =</span> sites,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">centre =</span> <span class="fu">mean</span>(ref), <span class="at">scale =</span> <span class="fu">sd</span>(ref), <span class="at">cut_points =</span> cuts),</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">file.path</span>(out, <span class="st">"prediction_models.rds"</span>))</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(out)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'model_performance.tsv'</li><li>'participant_predictions.tsv'</li><li>'prediction_models.rds'</li><li>'prediction_weights.tsv'</li><li>'score_groups.tsv'</li></ol>
+</div>
+</div>
+<p>Download any results you want to keep from the <strong>prediction_results</strong> folder in Colab’s Files panel before the session ends. All outputs are for teaching with simulated data only.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notebooks/association.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Association testing</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>

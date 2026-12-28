@@ -44,7 +44,10 @@ website:
         contents: 
           - text: "2. Association testing"
             href: notebooks/association.ipynb
-
+            
+          - text: "3. Prediction"
+            href: notebooks/prediction.ipynb
+            
   page-navigation: true
 
 format:
