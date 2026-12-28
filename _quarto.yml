@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: docs
   resources: 
-    - data/ewas_inputs.zip
+    - "data/*.zip"
 
 website:
   title: "IDEG 2027"
