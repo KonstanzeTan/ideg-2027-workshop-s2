@@ -122,6 +122,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     "search-submit-button-title": "Submit"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -259,12 +262,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   <ul class="collapse">
   <li><a href="#setting-up-the-analysis-environment" id="toc-setting-up-the-analysis-environment" class="nav-link" data-scroll-target="#setting-up-the-analysis-environment">Setting up the analysis environment</a></li>
   </ul></li>
-  <li><a href="#understanding-the-input-data" id="toc-understanding-the-input-data" class="nav-link" data-scroll-target="#understanding-the-input-data">1. Understanding the input data</a>
-  <ul class="collapse">
-  <li><a href="#phenotype-data" id="toc-phenotype-data" class="nav-link" data-scroll-target="#phenotype-data">1.1 Phenotype data</a></li>
-  <li><a href="#dna-methylation-matrix" id="toc-dna-methylation-matrix" class="nav-link" data-scroll-target="#dna-methylation-matrix">1.2 DNA methylation matrix</a></li>
-  <li><a href="#cpg-annotation" id="toc-cpg-annotation" class="nav-link" data-scroll-target="#cpg-annotation">1.3 CpG annotation</a></li>
-  </ul></li>
+  <li><a href="#inspect-the-input-files" id="toc-inspect-the-input-files" class="nav-link" data-scroll-target="#inspect-the-input-files">1. Inspect the input files</a></li>
   <li><a href="#match-participants-across-files" id="toc-match-participants-across-files" class="nav-link" data-scroll-target="#match-participants-across-files">2. Match participants across files</a></li>
   <li><a href="#follow-one-cpg-through-the-analysis" id="toc-follow-one-cpg-through-the-analysis" class="nav-link" data-scroll-target="#follow-one-cpg-through-the-analysis">3. Follow one CpG through the analysis</a>
   <ul class="collapse">
@@ -292,31 +290,39 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <section id="the-scientific-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-scientific-question">The scientific question</h2>
 <p><strong>Is DNA methylation in peripheral blood associated with body mass index (BMI)?</strong></p>
-<p>In the paper critique, we traced how Wahl and colleagues connected adiposity, DNA methylation and metabolic disease. Here we return to their first question. Which sites in the genome show differences in blood DNA methylation across people with different BMIs?</p>
-<p>An epigenome-wide association study (EWAS) asks this question one CpG at a time. We will follow a single measurement from a blood sample to a row in an EWAS results table, then check whether the association holds in a second group of people.</p>
+<p>In the preceding paper critique, we examined how Wahl et al.&nbsp;(2017) investigated the relationship between adiposity, DNA methylation and metabolic disease.</p>
+<p>The first step in their investigation was to identify genomic loci at which DNA methylation levels were associated with BMI.</p>
+<p>To address this question, the authors conducted an epigenome-wide association study (EWAS), systematically testing the association between DNA methylation at individual CpG sites and BMI across the genome.</p>
+<p>In this practical, we will explore how these associations are identified, replicated and interpreted.</p>
 <p><a href="https://doi.org/10.1038/nature20784">Read Wahl et al.&nbsp;(2017)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/">Full text and figures</a></p>
 </section>
 <section id="study-design" class="level2">
 <h2 class="anchored" data-anchor-id="study-design">Study design</h2>
 <p>Wahl et al.&nbsp;measured DNA methylation in whole blood using the Illumina HumanMethylation450 BeadChip.</p>
-<p><strong>Discovery.</strong> The authors tested 466,186 autosomal CpGs for association with BMI in 5,387 participants. They grouped significant sites into regions and selected one representative CpG per region.</p>
-<p><strong>Replication.</strong> The authors tested the selected markers in 4,874 independent participants. They reported 187 replicated loci.</p>
-<p>See Extended Data Figure 1 in the paper for the study design.</p>
+<p>The association analysis was conducted in two stages.</p>
+<p><strong>Discovery</strong></p>
+<p>The authors tested the association between DNA methylation at 466,186 autosomal CpG sites and BMI among 5,387 participants.</p>
+<p><strong>Replication</strong></p>
+<p>Selected associations were subsequently evaluated in an independent sample of 4,874 participants.</p>
+<p>Together, these analyses identified 187 replicated loci associated with BMI.</p>
+<p><em>See Extended Data Figure 1 of Wahl et al.&nbsp;(2017) for an overview of the study design.</em></p>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <p>By the end of this practical, you should be able to:</p>
 <ul>
-<li>Match a participant’s BMI to their blood methylation profile.</li>
-<li>Explain why blood cell composition and technical variation matter.</li>
-<li>Read the direction and size of an association from an EWAS results table.</li>
-<li>Assess whether a finding replicates in an independent cohort.</li>
-<li>Use genomic annotation to suggest a biological follow-up.</li>
+<li>Identify the input data required to conduct an EWAS.</li>
+<li>Understand how DNA methylation measurements are organised across individuals and CpG sites.</li>
+<li>Explain why biological and technical covariates are considered in association testing.</li>
+<li>Interpret an EWAS summary statistics file.</li>
+<li>Assess whether an association replicates in an independent cohort.</li>
+<li>Relate association findings to their genomic and biological context.</li>
 </ul>
 </section>
 <section id="about-this-practical" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-practical">About this practical</h2>
-<p>We will use a small simulated dataset to work through discovery and replication.</p>
+<p>We will work with a simulated dataset modelled on the discovery and replication stages of Wahl et al. (2017).</p>
+<p>For teaching purposes, we have reduced the number of participants and CpG sites while retaining the main analytical steps.</p>
 <table class="table">
 <thead>
 <tr class="header">
@@ -337,7 +343,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <td>300</td>
 </tr>
 <tr class="odd">
-<td>CpGs tested</td>
+<td>CpG sites tested</td>
 <td>466,186</td>
 <td>200</td>
 </tr>
@@ -358,16 +364,19 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>We begin with processed methylation measurements after quality control. The participant records, measurements, genomic positions and gene labels in the exercise are fictional. At the end, we will return to a real locus from the paper.</p>
+<p>We begin with processed DNA methylation data, assuming that sample and probe quality control have already been completed.</p>
+<p>All participant records, methylation measurements and genomic annotations in this exercise are simulated.</p>
 </section>
 <section id="getting-started" class="level2">
 <h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>Read the worked examples here. When you reach <strong>Your turn</strong>, use Colab to change the code and explore the data yourself.</p>
-<p><a href="https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/notebooks/association.ipynb">Open in Google Colab</a></p>
+<p>You can follow the worked examples on this page or open the interactive notebook to perform the analyses yourself.</p>
+<p><a href="https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/association.ipynb">Open in Google Colab</a></p>
 <section id="setting-up-the-analysis-environment" class="level3">
 <h3 class="anchored" data-anchor-id="setting-up-the-analysis-environment">Setting up the analysis environment</h3>
-<p>In Colab, press ▶ beside the first R cell. It downloads and extracts the workshop dataset automatically. When you see <strong>Ready — 5 input files</strong>, continue in order. Run this cell again whenever you start a fresh runtime.</p>
-<div class="cell">
+<p>Run the first code cell below to automatically download and extract the workshop dataset.</p>
+<p>No additional software installation or manual data download is required.</p>
+<p>Once you see <strong>Ready — 5 input files</strong>, you are ready to proceed.</p>
+<div class="cell" data-outputid="befe8fd6-29d0-456c-c534-68421f297ab3" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run this first in each new R session.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>data_url <span class="ot">&lt;-</span> <span class="st">"https://konstanzetan.github.io/ideg-2027-workshop-s2/data/ewas_inputs.zip"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>archive <span class="ot">&lt;-</span> <span class="st">"ewas_inputs.zip"</span></span>
@@ -408,222 +417,163 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">4</span>, <span class="at">width =</span> <span class="dv">85</span>)</span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>teal <span class="ot">&lt;-</span> <span class="st">"#237B80"</span></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>navy <span class="ot">&lt;-</span> <span class="st">"#253E50"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ready — 5 input files
+</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "association_example_data/cpg_annotation.tsv"              
+[2] "association_example_data/discovery/phenotypes.tsv"        
+[3] "association_example_data/discovery/methylation_beta.tsv"  
+[4] "association_example_data/replication/phenotypes.tsv"      
+[5] "association_example_data/replication/methylation_beta.tsv"</code></pre>
+</div>
 </div>
 </section>
 </section>
-<section id="understanding-the-input-data" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-the-input-data">1. Understanding the input data</h2>
-<p>Imagine recruiting 300 people. At each visit, you record clinical measurements, collect questionnaire responses and take a blood sample. The laboratory extracts DNA and measures methylation at many CpGs.</p>
-<p>After processing, three tables connect the people you recruited to the sites you measured.</p>
-<table class="table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<section id="inspect-the-input-files" class="level2">
+<h2 class="anchored" data-anchor-id="inspect-the-input-files">1. Inspect the input files</h2>
+<p><strong>Participant table.</strong> Each row represents a person. BMI is the phenotype. Age, sex and lifestyle variables provide context. The cell fractions describe the mixture of white blood cells in the sample. The control-probe principal components (PCs) summarise technical variation in the teaching model.</p>
+<p><strong>Discuss.</strong> If two blood samples have different proportions of cell types, could their average methylation differ even if each cell type has the same methylation level in both people?</p>
+<div class="cell" data-outputid="e755ab87-7cdd-4a20-8614-e480745f6292" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, <span class="st">"discovery"</span>, <span class="st">"phenotypes.tsv"</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(ph)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ph[, <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>], <span class="dv">4</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cell_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"CD4T"</span>,<span class="st">"CD8T"</span>,<span class="st">"Bcell"</span>,<span class="st">"NK"</span>,<span class="st">"monocyte"</span>,<span class="st">"granulocyte"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">head</span>(ph[, cell_types], <span class="dv">3</span>), <span class="dv">3</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(ph<span class="sc">$</span>BMI, <span class="at">breaks =</span> <span class="dv">18</span>, <span class="at">col =</span> teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"BMI in the discovery cohort"</span>, <span class="at">xlab =</span> <span class="st">"BMI (kg/m²)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>300</li><li>33</li></ol>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 7</caption>
 <thead>
-<tr class="header">
-<th>Dataset</th>
-<th>What does it tell us?</th>
-<th>One row represents</th>
-</tr>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">BMI</th><th scope="col">age</th><th scope="col">sex</th><th scope="col">smoking</th><th scope="col">physical_activity</th><th scope="col">alcohol_g_day</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>Phenotype data</td>
-<td>Who took part and what was measured?</td>
-<td>One person</td>
-</tr>
-<tr class="even">
-<td>Methylation matrix</td>
-<td>How much methylation did we measure in each sample?</td>
-<td>One CpG</td>
-</tr>
-<tr class="odd">
-<td>CpG annotation</td>
-<td>Where is the site in the genome?</td>
-<td>One CpG</td>
-</tr>
+    <tr><th scope="row">1</th><td>D001</td><td>29.25</td><td>55.5</td><td>Female</td><td>Never</td><td>Moderate</td><td> 4.1</td></tr>
+    <tr><th scope="row">2</th><td>D002</td><td>34.09</td><td>53.0</td><td>Female</td><td>Never</td><td>Low     </td><td> 3.5</td></tr>
+    <tr><th scope="row">3</th><td>D003</td><td>28.88</td><td>64.8</td><td>Male  </td><td>Never</td><td>High    </td><td>11.9</td></tr>
+    <tr><th scope="row">4</th><td>D004</td><td>25.48</td><td>47.5</td><td>Female</td><td>Never</td><td>Moderate</td><td> 1.3</td></tr>
 </tbody>
 </table>
-<section id="phenotype-data" class="level3">
-<h3 class="anchored" data-anchor-id="phenotype-data">1.1 Phenotype data</h3>
-<p>Start with the discovery cohort. Each column describes a measured or derived characteristic. Find the sample identifier and our phenotype of interest, BMI (kg/m²).</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, <span class="st">"discovery"</span>, <span class="st">"phenotypes.tsv"</span>))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Rows and columns, then the first seven columns for six people</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(ph)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ph[, <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>The table contains 300 people and 33 columns. Find <strong>D001</strong> and make a note of this participant’s BMI. We will look up the same person in the methylation matrix.</p>
-<table class="table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 3 × 6</caption>
 <thead>
-<tr class="header">
-<th>Variable</th>
-<th>Description</th>
-<th>Role</th>
-</tr>
+    <tr><th></th><th scope="col">CD4T</th><th scope="col">CD8T</th><th scope="col">Bcell</th><th scope="col">NK</th><th scope="col">monocyte</th><th scope="col">granulocyte</th></tr>
+    <tr><th></th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>sample_id</td>
-<td>Participant identifier</td>
-<td>Match samples across tables</td>
-</tr>
-<tr class="even">
-<td>BMI</td>
-<td>Body mass index (kg/m²)</td>
-<td>Phenotype of interest</td>
-</tr>
-<tr class="odd">
-<td>age, sex</td>
-<td>Demographic characteristics</td>
-<td>Adjustment</td>
-</tr>
-<tr class="even">
-<td>smoking, physical_activity</td>
-<td>Lifestyle factors</td>
-<td>Adjustment</td>
-</tr>
-<tr class="odd">
-<td>alcohol_g_day</td>
-<td>Alcohol intake (g/day)</td>
-<td>Adjustment</td>
-</tr>
-<tr class="even">
-<td>CD4T through granulocyte</td>
-<td>Six estimated cell fractions</td>
-<td>Account for blood cell composition</td>
-</tr>
-<tr class="odd">
-<td>control_PC1 through control_PC20</td>
-<td>Control-probe principal components</td>
-<td>Account for technical variation</td>
-</tr>
+    <tr><th scope="row">1</th><td>0.178</td><td>0.092</td><td>0.036</td><td>0.132</td><td>0.154</td><td>0.408</td></tr>
+    <tr><th scope="row">2</th><td>0.340</td><td>0.045</td><td>0.033</td><td>0.051</td><td>0.161</td><td>0.370</td></tr>
+    <tr><th scope="row">3</th><td>0.120</td><td>0.186</td><td>0.067</td><td>0.064</td><td>0.041</td><td>0.523</td></tr>
 </tbody>
 </table>
-<p><strong>Worked example.</strong> How many people took part? What is their mean BMI and age range?</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(ph)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(ph<span class="sc">$</span>BMI)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(ph<span class="sc">$</span>age)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Your turn — Explore the cohort</strong></p>
-<p>Adapt the example above to calculate the <strong>BMI range</strong> and <strong>mean age</strong>. Enter your two lines of R in the next cell. What units would you report for each answer?</p>
-</blockquote>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BMI range in kg/m²</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean age in years</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="association_files/figure-html/cell-3-output-4.png" class="img-fluid"></p>
 </div>
-<section id="distribution-of-bmi" class="level4">
-<h4 class="anchored" data-anchor-id="distribution-of-bmi">Distribution of BMI</h4>
-<p>Before looking at methylation, inspect the range of BMI values represented in the study. Where do most observations fall?</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(ph<span class="sc">$</span>BMI, <span class="at">breaks =</span> <span class="dv">18</span>, <span class="at">col =</span> teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"BMI in the discovery cohort"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"BMI (kg/m²)"</span>, <span class="at">ylab =</span> <span class="st">"Number of participants"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Think about it — Who was recruited?</strong></p>
-<p>Imagine everyone in the cohort had nearly the same BMI. How would this affect our ability to detect an association? Would measuring more CpGs solve that problem?</p>
-</blockquote>
-</section>
-<section id="why-does-blood-cell-composition-matter" class="level4">
-<h4 class="anchored" data-anchor-id="why-does-blood-cell-composition-matter">Why does blood cell composition matter?</h4>
-<p>Whole blood contains a mixture of cell types with different methylation profiles. A whole-blood measurement reflects both the methylation within each cell type and the proportions of cells in the sample.</p>
-<p>Compare the estimated fractions of CD4+ T cells, CD8+ T cells, B cells, natural killer cells, monocytes and granulocytes across the first six participants.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cell_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"CD4T"</span>, <span class="st">"CD8T"</span>, <span class="st">"Bcell"</span>, <span class="st">"NK"</span>, <span class="st">"monocyte"</span>, <span class="st">"granulocyte"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">head</span>(ph[, cell_types]), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><strong>Worked example.</strong> Imagine a blood sample with just two cell types. At one CpG, methylation is 80% in type A and 20% in type B for both people.</p>
-<table class="table">
-<thead>
-<tr class="header">
-<th>Measurement</th>
-<th style="text-align: right;">Individual 1</th>
-<th style="text-align: right;">Individual 2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Proportion of type A</td>
-<td style="text-align: right;">50%</td>
-<td style="text-align: right;">75%</td>
-</tr>
-<tr class="even">
-<td>Proportion of type B</td>
-<td style="text-align: right;">50%</td>
-<td style="text-align: right;">25%</td>
-</tr>
-<tr class="odd">
-<td>Methylation in type A</td>
-<td style="text-align: right;">80%</td>
-<td style="text-align: right;">80%</td>
-</tr>
-<tr class="even">
-<td>Methylation in type B</td>
-<td style="text-align: right;">20%</td>
-<td style="text-align: right;">20%</td>
-</tr>
-<tr class="odd">
-<td><strong>Whole-blood methylation</strong></td>
-<td style="text-align: right;"><strong>50%</strong></td>
-<td style="text-align: right;"><strong>65%</strong></td>
-</tr>
-</tbody>
-</table>
-<p>For individual 2, the weighted average is (0.75 × 0.80) + (0.25 × 0.20) = 0.65. The two whole-blood samples differ by <strong>15 percentage points</strong> even though methylation within each cell type is identical.</p>
-<blockquote class="blockquote">
-<p><strong>Think about it — What could explain an association?</strong></p>
-<p>Suppose people with higher BMI tend to have a higher proportion of type A cells. Which direction of association would you expect between BMI and whole-blood methylation? How could you investigate whether that pattern also occurs within type A cells?</p>
-</blockquote>
-<p><strong>Key takeaway.</strong> Adjusting for cell proportions helps account for differences in the blood mixture. To establish what happens within a particular cell type, we would need additional evidence, such as methylation measured in sorted cells.</p>
-</section>
-</section>
-<section id="dna-methylation-matrix" class="level3">
-<h3 class="anchored" data-anchor-id="dna-methylation-matrix">1.2 DNA methylation matrix</h3>
-<p>Rows are CpGs. Columns are people. A methylation beta value is a measurement on a 0–1 scale. A value of 0.6 in blood is a bulk signal. It cannot tell us which individual cell types carry the mark.</p>
-<blockquote class="blockquote">
-<p><strong>Your turn</strong></p>
+<p><strong>Methylation matrix.</strong> Rows are CpGs. Columns are people. A methylation beta value is a measurement on a 0–1 scale. A value of 0.6 in blood is a bulk signal. It cannot tell us which individual cell types carry the mark.</p>
 <p>Find the value for participant D001 at CpG_001. How would you compare that site across participants?</p>
-</blockquote>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>read_beta <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>(<span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, group, <span class="st">"methylation_beta.tsv"</span>),</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">read_beta</span>(<span class="st">"discovery"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(M)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>M[<span class="st">"CpG_001"</span>, <span class="st">"D001"</span>]</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(M[<span class="st">"CpG_001"</span>, ])</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(M[, <span class="st">"D001"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell" data-outputid="8bb628a3-af21-4955-d9f4-0b59bf637fb7" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>read_beta <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>(<span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, group, <span class="st">"methylation_beta.tsv"</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">read_beta</span>(<span class="st">"discovery"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(M)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>M[<span class="st">"CpG_001"</span>, <span class="st">"D001"</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(M[<span class="st">"CpG_001"</span>, ])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(M[, <span class="st">"D001"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>200</li><li>300</li></ol>
 </div>
-</section>
-<section id="cpg-annotation" class="level3">
-<h3 class="anchored" data-anchor-id="cpg-annotation">1.3 CpG annotation</h3>
-<p>The CpG ID connects a methylation measurement to its genomic context. A promoter describes a location relative to a gene. An island describes a CpG-rich region. A site can belong to both categories. Inspect the annotation for CpG_003. What might an empty gene field mean?</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ann <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, <span class="st">"cpg_annotation.tsv"</span>))</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ann, <span class="dv">4</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(ann<span class="sc">$</span>gene_region, ann<span class="sc">$</span>cpg_context)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(ann<span class="sc">$</span>cpg_id), <span class="fu">all</span>(<span class="fu">rownames</span>(M) <span class="sc">%in%</span> ann<span class="sc">$</span>cpg_id))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A matrix: 5 × 5 of type dbl</caption>
+<thead>
+    <tr><th></th><th scope="col">D001</th><th scope="col">D002</th><th scope="col">D003</th><th scope="col">D004</th><th scope="col">D005</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">CpG_001</th><td>0.5485</td><td>0.6148</td><td>0.5018</td><td>0.4537</td><td>0.5289</td></tr>
+    <tr><th scope="row">CpG_002</th><td>0.5635</td><td>0.5359</td><td>0.5410</td><td>0.4537</td><td>0.4431</td></tr>
+    <tr><th scope="row">CpG_003</th><td>0.4258</td><td>0.4793</td><td>0.4338</td><td>0.3942</td><td>0.4595</td></tr>
+    <tr><th scope="row">CpG_004</th><td>0.5460</td><td>0.4438</td><td>0.4997</td><td>0.5141</td><td>0.4756</td></tr>
+    <tr><th scope="row">CpG_005</th><td>0.5844</td><td>0.5376</td><td>0.5563</td><td>0.5070</td><td>0.6111</td></tr>
+</tbody>
+</table>
 </div>
-</section>
+<div class="cell-output cell-output-display">
+0.548546
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.309   0.459   0.515   0.518   0.581   0.762 </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<style>
+.dl-inline {width: auto; margin:0; padding: 0}
+.dl-inline>dt, .dl-inline>dd {float: none; width: auto; display: inline-block}
+.dl-inline>dt::after {content: ":\0020"; padding-right: .5ex}
+.dl-inline>dt:not(:first-of-type) {padding-left: .5ex}
+</style><dl class="dl-inline"><dt>CpG_001</dt><dd>0.548546</dd><dt>CpG_002</dt><dd>0.563506</dd><dt>CpG_003</dt><dd>0.425826</dd><dt>CpG_004</dt><dd>0.545994</dd><dt>CpG_005</dt><dd>0.584428</dd><dt>CpG_006</dt><dd>0.590606</dd></dl>
+</div>
+</div>
+<p><strong>Annotation table.</strong> The CpG ID connects a methylation measurement to its genomic context. A promoter describes a location relative to a gene. An island describes a CpG-rich region. A site can belong to both categories. Inspect the annotation for CpG_003. What might an empty gene field mean?</p>
+<div class="cell" data-outputid="8479d639-d44c-4c32-c071-31e853c5c97e" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ann <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, <span class="st">"cpg_annotation.tsv"</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ann, <span class="dv">4</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(ann<span class="sc">$</span>gene_region, ann<span class="sc">$</span>cpg_context)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(ann<span class="sc">$</span>cpg_id), <span class="fu">all</span>(<span class="fu">rownames</span>(M) <span class="sc">%in%</span> ann<span class="sc">$</span>cpg_id))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 7</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">chromosome</th><th scope="col">position</th><th scope="col">annotated_gene</th><th scope="col">cpg_context</th><th scope="col">gene_region</th><th scope="col">genome_build</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>CpG_001</td><td>chr1</td><td>1000000</td><td>SIM_GENE_001</td><td>Island  </td><td>Promoter  </td><td>SIMULATED_NOT_HUMAN</td></tr>
+    <tr><th scope="row">2</th><td>CpG_002</td><td>chr1</td><td>1300000</td><td>SIM_GENE_002</td><td>Shore   </td><td>Gene body </td><td>SIMULATED_NOT_HUMAN</td></tr>
+    <tr><th scope="row">3</th><td>CpG_003</td><td>chr1</td><td>1600000</td><td>NA          </td><td>Shelf   </td><td>Intergenic</td><td>SIMULATED_NOT_HUMAN</td></tr>
+    <tr><th scope="row">4</th><td>CpG_004</td><td>chr1</td><td>1900000</td><td>SIM_GENE_004</td><td>Open sea</td><td>Promoter  </td><td>SIMULATED_NOT_HUMAN</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>            
+             Island Open sea Shelf Shore
+  Gene body      17       17    16    17
+  Intergenic     16       16    17    17
+  Promoter       17       17    17    16</code></pre>
+</div>
+</div>
 </section>
 <section id="match-participants-across-files" class="level2">
 <h2 class="anchored" data-anchor-id="match-participants-across-files">2. Match participants across files</h2>
 <p>The two keys are <strong>sample_id</strong> for people and <strong>cpg_id</strong> for genomic features. A matrix with the correct dimensions can still be paired with the wrong people. We will check the identifiers and deliberately use the phenotype table to set the sample order.</p>
-<div class="cell">
+<div class="cell" data-outputid="151e9fe4-c892-4d00-a746-46fabaec2509" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>align_samples <span class="ot">&lt;-</span> <span class="cf">function</span>(ph, M) {</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(ph), <span class="sc">!</span><span class="fu">anyDuplicated</span>(ph<span class="sc">$</span>sample_id),</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>            <span class="sc">!</span><span class="fu">anyDuplicated</span>(<span class="fu">colnames</span>(M)), <span class="sc">!</span><span class="fu">anyDuplicated</span>(<span class="fu">rownames</span>(M)),</span>
@@ -637,20 +587,41 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">align_samples</span>(ph, M)</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>one <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(ph, <span class="at">methylation =</span> <span class="fu">as.numeric</span>(M[<span class="st">"CpG_001"</span>, ]))</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(one[, <span class="fu">c</span>(<span class="st">"sample_id"</span>,<span class="st">"BMI"</span>,<span class="st">"age"</span>,<span class="st">"methylation"</span>)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 6 × 4</caption>
+<thead>
+    <tr><th></th><th scope="col">sample_id</th><th scope="col">BMI</th><th scope="col">age</th><th scope="col">methylation</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>D001</td><td>29.25</td><td>55.5</td><td>0.5485</td></tr>
+    <tr><th scope="row">2</th><td>D002</td><td>34.09</td><td>53.0</td><td>0.6148</td></tr>
+    <tr><th scope="row">3</th><td>D003</td><td>28.88</td><td>64.8</td><td>0.5018</td></tr>
+    <tr><th scope="row">4</th><td>D004</td><td>25.48</td><td>47.5</td><td>0.4537</td></tr>
+    <tr><th scope="row">5</th><td>D005</td><td>31.84</td><td>72.6</td><td>0.5289</td></tr>
+    <tr><th scope="row">6</th><td>D006</td><td>25.58</td><td>48.6</td><td>0.4724</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section id="follow-one-cpg-through-the-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="follow-one-cpg-through-the-analysis">3. Follow one CpG through the analysis</h2>
 <p>Each dot below is one participant. Before fitting a model, describe the direction of the relationship. Which axis represents BMI?</p>
-<div class="cell">
+<div class="cell" data-outputid="3ac177c7-7c45-4502-de64-60e40c1271f3" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(one<span class="sc">$</span>methylation, one<span class="sc">$</span>BMI, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(teal, .<span class="dv">45</span>),</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"CpG_001 methylation (beta value)"</span>, <span class="at">ylab =</span> <span class="st">"BMI (kg/m²)"</span>,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"One blood CpG across 300 people"</span>)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(BMI <span class="sc">~</span> methylation, <span class="at">data =</span> one), <span class="at">col =</span> navy, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="association_files/figure-html/cell-7-output-1.png" class="img-fluid"></p>
+</div>
 </div>
 <p>The plotted line is unadjusted. Following the paper’s model orientation, we now use BMI as the outcome and methylation as the predictor. We include demographic, lifestyle and technical covariates plus five cell fractions. All six fractions sum to one, so granulocytes serve as the reference.</p>
 <p><strong>Two meanings of beta.</strong> A methylation beta value is an input measurement. The fitted regression coefficient describes the estimated BMI difference per unit of that measurement, conditional on the covariates. Multiply it by 0.10 to express the difference per <strong>10 percentage points</strong> of methylation, for example 0.40 versus 0.50.</p>
-<div class="cell">
+<div class="cell" data-outputid="84bbc45f-51f4-4e6d-85c4-d95c05137f00" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>covars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"smoking"</span>, <span class="st">"physical_activity"</span>, <span class="st">"alcohol_g_day"</span>,</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>            cell_types[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="fu">paste0</span>(<span class="st">"control_PC"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>))</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">reformulate</span>(<span class="fu">c</span>(<span class="st">"methylation"</span>, covars), <span class="at">response =</span> <span class="st">"BMI"</span>)</span>
@@ -658,16 +629,53 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(fit))[<span class="st">"methylation"</span>, ]</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fl">0.10</span> <span class="sc">*</span> <span class="fu">coef</span>(fit)[<span class="st">"methylation"</span>]</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fl">0.10</span> <span class="sc">*</span> <span class="fu">confint</span>(fit, <span class="st">"methylation"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.dl-inline {width: auto; margin:0; padding: 0}
+.dl-inline>dt, .dl-inline>dd {float: none; width: auto; display: inline-block}
+.dl-inline>dt::after {content: ":\0020"; padding-right: .5ex}
+.dl-inline>dt:not(:first-of-type) {padding-left: .5ex}
+</style><dl class="dl-inline"><dt>Estimate</dt><dd>30.7680886395442</dd><dt>Std. Error</dt><dd>1.95801770198744</dd><dt>t value</dt><dd>15.7138970747373</dd><dt>Pr(&gt;|t|)</dt><dd>7.5801379682895e-40</dd></dl>
+</div>
+<div class="cell-output cell-output-display">
+<strong>methylation:</strong> 3.07680886395442
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A matrix: 1 × 2 of type dbl</caption>
+<thead>
+    <tr><th></th><th scope="col">2.5 %</th><th scope="col">97.5 %</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">methylation</th><td>2.691</td><td>3.462</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 <section id="try-changing-the-adjustment-set" class="level3">
 <h3 class="anchored" data-anchor-id="try-changing-the-adjustment-set">Try changing the adjustment set</h3>
 <p>Look at CpG_005. Compare the first two rows below before opening the fully adjusted model. What changes when we account for age? Which explanations remain possible in an observational study?</p>
-<div class="cell">
+<div class="cell" data-outputid="3e1269cb-533f-4237-ae06-6e9c9b0bbff0" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>other <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(ph, <span class="at">methylation =</span> <span class="fu">as.numeric</span>(M[<span class="st">"CpG_005"</span>, ]))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="cf">function</span>(f) <span class="fu">coef</span>(<span class="fu">summary</span>(<span class="fu">lm</span>(f, <span class="at">data =</span> other)))[<span class="st">"methylation"</span>, ]</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">unadjusted =</span> <span class="fu">est</span>(BMI <span class="sc">~</span> methylation),</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">age_adjusted =</span> <span class="fu">est</span>(BMI <span class="sc">~</span> methylation <span class="sc">+</span> age),</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">fully_adjusted =</span> <span class="fu">est</span>(model))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A matrix: 3 × 4 of type dbl</caption>
+<thead>
+    <tr><th></th><th scope="col">Estimate</th><th scope="col">Std. Error</th><th scope="col">t value</th><th scope="col">Pr(&gt;|t|)</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">unadjusted</th><td>12.89007</td><td>2.553</td><td>5.049695</td><td>7.721e-07</td></tr>
+    <tr><th scope="row">age_adjusted</th><td> 0.33592</td><td>3.357</td><td>0.100062</td><td>9.204e-01</td></tr>
+    <tr><th scope="row">fully_adjusted</th><td> 0.02388</td><td>3.439</td><td>0.006943</td><td>9.945e-01</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 </section>
@@ -675,7 +683,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2 class="anchored" data-anchor-id="read-an-ewas-results-table">4. Read an EWAS results table</h2>
 <p>Apply the same model to each CpG separately. Each output row now represents one site. The columns give its ID, sample size, adjusted coefficient, standard error, P-value and the estimated BMI difference per 10 percentage points of methylation.</p>
 <p>Wahl et al.&nbsp;combined cohort estimates by inverse-variance meta-analysis and applied genomic control. We use one discovery cohort and omit those steps. The paper used P &lt; 10⁻⁷ for 466,186 autosomal markers. For 200 tests our Bonferroni threshold is 0.05/200.</p>
-<div class="cell">
+<div class="cell" data-outputid="a848f9ec-5c93-41e8-a33c-d019a90eaac6" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>scan_sites <span class="ot">&lt;-</span> <span class="cf">function</span>(ph, M, sites) {</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">identical</span>(ph<span class="sc">$</span>sample_id, <span class="fu">colnames</span>(M)), <span class="fu">all</span>(sites <span class="sc">%in%</span> <span class="fu">rownames</span>(M)))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(sites, <span class="cf">function</span>(site) {</span>
@@ -692,12 +700,41 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>pass <span class="ot">&lt;-</span> res<span class="sc">$</span>p <span class="sc">&lt;</span> cutoff</span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res[<span class="fu">order</span>(res<span class="sc">$</span>p), ], <span class="dv">6</span>)</span>
 <span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nominal =</span> <span class="fu">sum</span>(res<span class="sc">$</span>p <span class="sc">&lt;</span> .<span class="dv">05</span>), <span class="at">corrected =</span> <span class="fu">sum</span>(res<span class="sc">$</span>pass))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 6 × 7</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">n</th><th scope="col">beta</th><th scope="col">se</th><th scope="col">p</th><th scope="col">bmi_per_10pp</th><th scope="col">pass</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;lgl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>CpG_001</td><td>300</td><td> 30.768</td><td>1.958</td><td>7.580e-40</td><td> 3.0768</td><td> TRUE</td></tr>
+    <tr><th scope="row">4</th><td>CpG_004</td><td>300</td><td>-24.938</td><td>2.401</td><td>1.876e-21</td><td>-2.4938</td><td> TRUE</td></tr>
+    <tr><th scope="row">2</th><td>CpG_002</td><td>300</td><td>-25.495</td><td>2.460</td><td>2.222e-21</td><td>-2.5495</td><td> TRUE</td></tr>
+    <tr><th scope="row">3</th><td>CpG_003</td><td>300</td><td> 21.702</td><td>2.384</td><td>2.085e-17</td><td> 2.1702</td><td> TRUE</td></tr>
+    <tr><th scope="row">8</th><td>CpG_008</td><td>300</td><td>  7.204</td><td>3.157</td><td>2.328e-02</td><td> 0.7204</td><td>FALSE</td></tr>
+    <tr><th scope="row">167</th><td>CpG_167</td><td>300</td><td> -7.370</td><td>3.363</td><td>2.931e-02</td><td>-0.7370</td><td>FALSE</td></tr>
+</tbody>
+</table>
 </div>
-<div class="cell">
+<div class="cell-output cell-output-display">
+<style>
+.dl-inline {width: auto; margin:0; padding: 0}
+.dl-inline>dt, .dl-inline>dd {float: none; width: auto; display: inline-block}
+.dl-inline>dt::after {content: ":\0020"; padding-right: .5ex}
+.dl-inline>dt:not(:first-of-type) {padding-left: .5ex}
+</style><dl class="dl-inline"><dt>nominal</dt><dd>13</dd><dt>corrected</dt><dd>4</dd></dl>
+</div>
+</div>
+<div class="cell" data-outputid="f81224d2-44ec-4dfb-a326-cd80194da6cf" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(res)), <span class="sc">-</span><span class="fu">log10</span>(res<span class="sc">$</span>p), <span class="at">pch =</span> <span class="dv">16</span>,</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="fu">ifelse</span>(res<span class="sc">$</span>pass, teal, <span class="st">"grey65"</span>), <span class="at">xlab =</span> <span class="st">"CpG index (file order)"</span>,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"-log10(P)"</span>, <span class="at">main =</span> <span class="st">"Which CpGs pass the discovery threshold?"</span>)</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="fu">log10</span>(cutoff), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="association_files/figure-html/cell-11-output-1.png" class="img-fluid"></p>
+</div>
 </div>
 <p><strong>Read the scan.</strong> The horizontal line marks the threshold. The x-axis follows file order. Adjacent points need not be neighbours in a genome. Select a site with a negative coefficient. What would you expect for BMI when comparing people who differ by 10 percentage points in methylation, holding the covariates fixed?</p>
 </section>
@@ -705,7 +742,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2 class="anchored" data-anchor-id="check-replication-in-different-people">5. Check replication in different people</h2>
 <p>The authors reduced 278 significant CpGs to 207 regions and selected one sentinel CpG per region. They reported 187 replicated loci. Our positions are fictional, so we carry forward every significant site without grouping by region.</p>
 <p>Check three criteria for each candidate. Does it have the same direction? Is its replication P-value below 0.05? Does the combined evidence pass the original discovery threshold? We approximate the paper’s weighted Z approach with square-root sample-size weights and signed two-sided P-values.</p>
-<div class="cell">
+<div class="cell" data-outputid="be8bab78-d516-4f8f-d654-420a13b5ed66" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rp <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="fu">file.path</span>(root, <span class="st">"replication"</span>, <span class="st">"phenotypes.tsv"</span>))</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>MR <span class="ot">&lt;-</span> <span class="fu">align_samples</span>(rp, <span class="fu">read_beta</span>(<span class="st">"replication"</span>))</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">any</span>(rp<span class="sc">$</span>sample_id <span class="sc">%in%</span> ph<span class="sc">$</span>sample_id),</span>
@@ -721,16 +758,48 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>same_direction <span class="ot">&lt;-</span> <span class="fu">with</span>(cmp, <span class="fu">sign</span>(beta_disc) <span class="sc">==</span> <span class="fu">sign</span>(beta_rep))</span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>replicated <span class="ot">&lt;-</span> <span class="fu">with</span>(cmp, same_direction <span class="sc">&amp;</span> p_rep <span class="sc">&lt;</span> .<span class="dv">05</span> <span class="sc">&amp;</span> p_combined <span class="sc">&lt;</span> cutoff)</span>
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>cmp[, <span class="fu">c</span>(<span class="st">"cpg_id"</span>,<span class="st">"beta_disc"</span>,<span class="st">"beta_rep"</span>,<span class="st">"p_rep"</span>,<span class="st">"p_combined"</span>,<span class="st">"replicated"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 6</caption>
+<thead>
+    <tr><th scope="col">cpg_id</th><th scope="col">beta_disc</th><th scope="col">beta_rep</th><th scope="col">p_rep</th><th scope="col">p_combined</th><th scope="col">replicated</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;lgl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>CpG_001</td><td> 30.77</td><td> 26.30</td><td>2.765e-30</td><td>5.056e-68</td><td>TRUE</td></tr>
+    <tr><td>CpG_002</td><td>-25.49</td><td>-27.09</td><td>8.968e-25</td><td>2.062e-44</td><td>TRUE</td></tr>
+    <tr><td>CpG_003</td><td> 21.70</td><td> 22.63</td><td>2.015e-18</td><td>3.333e-34</td><td>TRUE</td></tr>
+    <tr><td>CpG_004</td><td>-24.94</td><td>-22.18</td><td>1.263e-15</td><td>3.298e-35</td><td>TRUE</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section id="connect-a-finding-to-its-genomic-context" class="level2">
 <h2 class="anchored" data-anchor-id="connect-a-finding-to-its-genomic-context">6. Connect a finding to its genomic context</h2>
 <p>Join by CpG ID and retain sites even when a gene assignment is missing. Compare the annotated sites. Which would you follow up if you had expression data? What might you miss by restricting attention to promoters?</p>
-<div class="cell">
+<div class="cell" data-outputid="a58c635b-e84f-44d7-e274-937690a266ed" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>annotated <span class="ot">&lt;-</span> <span class="fu">merge</span>(res, ann, <span class="at">by =</span> <span class="st">"cpg_id"</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(annotated) <span class="sc">==</span> <span class="fu">nrow</span>(res))</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>annotated[annotated<span class="sc">$</span>pass, <span class="fu">c</span>(<span class="st">"cpg_id"</span>,<span class="st">"cpg_context"</span>,<span class="st">"gene_region"</span>,</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"annotated_gene"</span>,<span class="st">"bmi_per_10pp"</span>,<span class="st">"p"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 6</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">cpg_context</th><th scope="col">gene_region</th><th scope="col">annotated_gene</th><th scope="col">bmi_per_10pp</th><th scope="col">p</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>CpG_001</td><td>Island  </td><td>Promoter  </td><td>SIM_GENE_001</td><td> 3.077</td><td>7.580e-40</td></tr>
+    <tr><th scope="row">2</th><td>CpG_002</td><td>Shore   </td><td>Gene body </td><td>SIM_GENE_002</td><td>-2.549</td><td>2.222e-21</td></tr>
+    <tr><th scope="row">3</th><td>CpG_003</td><td>Shelf   </td><td>Intergenic</td><td>NA          </td><td> 2.170</td><td>2.085e-17</td></tr>
+    <tr><th scope="row">4</th><td>CpG_004</td><td>Open sea</td><td>Promoter  </td><td>SIM_GENE_004</td><td>-2.494</td><td>1.876e-21</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 <section id="return-to-wahl-et-al." class="level3">
 <h3 class="anchored" data-anchor-id="return-to-wahl-et-al.">Return to Wahl et al.</h3>
@@ -746,7 +815,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <section id="save-the-outputs" class="level2">
 <h2 class="anchored" data-anchor-id="save-the-outputs">7. Save the outputs</h2>
 <p>Keep all tested CpGs in the discovery file so others can see the testing denominator. The annotated file adds genomic context. The replication file contains only the candidates carried forward.</p>
-<div class="cell">
+<div class="cell" data-outputid="46d105c3-a94b-4f8b-fc8e-4a308ec25184" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>save_tsv <span class="ot">&lt;-</span> <span class="cf">function</span>(x, name) {</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.table</span>(x, <span class="fu">file.path</span>(<span class="st">"results"</span>, name), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>,</span>
@@ -756,6 +825,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">save_tsv</span>(annotated, <span class="st">"ewas_annotated.tsv"</span>)</span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">save_tsv</span>(cmp, <span class="st">"replication_results.tsv"</span>)</span>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(<span class="st">"results"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'ewas_annotated.tsv'</li><li>'ewas_results.tsv'</li><li>'replication_results.tsv'</li></ol>
+</div>
 </div>
 <p>Download the tables from the Colab Files panel if you wish to keep them. The temporary runtime can be deleted after disconnection.</p>
 <p><strong>Take-home question.</strong> A replicated marker can be useful for prediction even when its causal role is unclear. What would you measure at baseline, and which outcome would you ascertain later?</p>
