@@ -48,6 +48,9 @@ website:
           - text: "3. Prediction"
             href: notebooks/prediction.ipynb
             
+          - text: "4. Causality"
+            href: notebooks/causality.ipynb
+            
   page-navigation: true
 
 format:

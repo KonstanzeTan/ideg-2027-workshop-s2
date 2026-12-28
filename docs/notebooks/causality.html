@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>IDEG 2027 – causality</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notebooks/prediction.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">IDEG 2027</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.slido.com">
+ <span class="menu-text">Ask a question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://notebooklm.google.com">
+ <span class="menu-text">NotebookLM</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com"><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+    <div class="container-fluid d-flex justify-content-between">
+      <h1 class="quarto-secondary-nav-title"></h1>
+      <button type="button" class="quarto-btn-toggle btn" aria-label="Show secondary navigation">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse sidebar-navigation docked overflow-auto">
+      <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">Workshop information</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">Welcome</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instructors.html" class="sidebar-item-text sidebar-link">Instructors</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../programme.html" class="sidebar-item-text sidebar-link">Programme</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../preparation.html" class="sidebar-item-text sidebar-link">Before the workshop</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">Understanding the paper</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paper-critique.html" class="sidebar-item-text sidebar-link">1. Guided paper critique</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">Concepts &amp; practicals</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/association.html" class="sidebar-item-text sidebar-link">2. Association testing</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/prediction.html" class="sidebar-item-text sidebar-link">3. Prediction</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/causality.html" class="sidebar-item-text sidebar-link active">4. Causality</a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#causal-inference" id="toc-causal-inference" class="nav-link active" data-scroll-target="#causal-inference">4. Causal inference</a>
+  <ul class="collapse">
+  <li><a href="#the-scientific-question" id="toc-the-scientific-question" class="nav-link" data-scroll-target="#the-scientific-question">The scientific question</a></li>
+  <li><a href="#study-design" id="toc-study-design" class="nav-link" data-scroll-target="#study-design">Study design</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#about-this-practical" id="toc-about-this-practical" class="nav-link" data-scroll-target="#about-this-practical">About this practical</a></li>
+  <li><a href="#what-makes-a-genetic-instrument-useful" id="toc-what-makes-a-genetic-instrument-useful" class="nav-link" data-scroll-target="#what-makes-a-genetic-instrument-useful">1. What makes a genetic instrument useful?</a></li>
+  <li><a href="#read-the-five-input-tables" id="toc-read-the-five-input-tables" class="nav-link" data-scroll-target="#read-the-five-input-tables">2. Read the five input tables</a>
+  <ul class="collapse">
+  <li><a href="#which-allele-is-being-counted" id="toc-which-allele-is-being-counted" class="nav-link" data-scroll-target="#which-allele-is-being-counted">2.1 Which allele is being counted?</a></li>
+  </ul></li>
+  <li><a href="#could-methylation-influence-bmi" id="toc-could-methylation-influence-bmi" class="nav-link" data-scroll-target="#could-methylation-influence-bmi">3. Could methylation influence BMI?</a>
+  <ul class="collapse">
+  <li><a href="#predict-the-effect-of-one-local-variant" id="toc-predict-the-effect-of-one-local-variant" class="nav-link" data-scroll-target="#predict-the-effect-of-one-local-variant">3.1 Predict the effect of one local variant</a></li>
+  <li><a href="#compare-all-24-sites" id="toc-compare-all-24-sites" class="nav-link" data-scroll-target="#compare-all-24-sites">3.2 Compare all 24 sites</a></li>
+  </ul></li>
+  <li><a href="#could-higher-bmi-change-methylation" id="toc-could-higher-bmi-change-methylation" class="nav-link" data-scroll-target="#could-higher-bmi-change-methylation">4. Could higher BMI change methylation?</a></li>
+  <li><a href="#compare-the-evidence" id="toc-compare-the-evidence" class="nav-link" data-scroll-target="#compare-the-evidence">5. Compare the evidence</a></li>
+  <li><a href="#return-to-wahl-et-al." id="toc-return-to-wahl-et-al." class="nav-link" data-scroll-target="#return-to-wahl-et-al.">6. Return to Wahl et al.</a></li>
+  <li><a href="#save-the-results" id="toc-save-the-results" class="nav-link" data-scroll-target="#save-the-results">7. Save the results</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+<section id="causal-inference" class="level1">
+<h1>4. Causal inference</h1>
+<p><em>Which comes first, adiposity or a change in blood DNA methylation?</em></p>
+<section id="the-scientific-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-scientific-question">The scientific question</h2>
+<p>In Practical 2, blood methylation tracked BMI. In Practical 3, it helped predict future diabetes. Now imagine that a higher BMI leaves a mark on blood cells. That mark could still predict diabetes. Would changing the mark itself change BMI?</p>
+<p>Today we return to <strong>BMI and blood DNA methylation</strong>. We will examine the two directions in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/">Wahl et al.&nbsp;(2017), Figure 2</a>. Keep the figure open alongside the exercise.</p>
+<blockquote class="blockquote">
+<p><strong>Think about it</strong></p>
+<p>Suppose people with higher BMI have higher methylation at one CpG. Sketch three explanations. Include one in which neither measurement causes the other.</p>
+</blockquote>
+</section>
+<section id="study-design" class="level2">
+<h2 class="anchored" data-anchor-id="study-design">Study design</h2>
+<p>Wahl et al.&nbsp;used genetic associations to ask what patterns we would expect if each proposed pathway explained the observational association.</p>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>Proposed pathway</th>
+<th>Genetic instrument</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2A</td>
+<td>Local variant → methylation → BMI</td>
+<td>A nearby SNP associated with a particular CpG</td>
+<td>BMI</td>
+</tr>
+<tr class="even">
+<td>2B</td>
+<td>Genetic score → BMI → methylation</td>
+<td>A weighted score of BMI-associated variants</td>
+<td>Methylation at each CpG</td>
+</tr>
+</tbody>
+</table>
+<p>A single nucleotide polymorphism (SNP) is a genetic variant. A methylation quantitative trait locus (meQTL) is a genetic locus associated with variation in methylation. A <strong>cis</strong> association is local. Wahl et al.&nbsp;searched within 1 Mb in 4,034 people.</p>
+<p>The BMI genetic risk score (GRS) combines inherited variants. The methylation risk score (MRS) in Practical 3 combined measured CpG values. Which score would you expect to stay fixed if someone lost weight?</p>
+</section>
+<section id="learning-objectives" class="level2">
+<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>Identify the exposure, outcome and genetic instrument for each direction.</li>
+<li>Match genetic associations by variant and effect allele.</li>
+<li>Calculate the genetic effect expected through a proposed pathway and compare it with the observed association.</li>
+<li>Explain what the plots suggest and what could undermine a causal interpretation.</li>
+</ul>
+</section>
+<section id="about-this-practical" class="level2">
+<h2 class="anchored" data-anchor-id="about-this-practical">About this practical</h2>
+<p>We use 24 fictional blood CpGs and summary statistics. These are fresh examples with distinct IDs. Their values do not correspond to earlier workshop participants or real genomic loci. Each row describes an association, so we can work without individual genotypes.</p>
+<p>We follow the predicted-versus-observed logic of Figure 2. We assume the instruments have already been selected and the BMI score constructed. The exercise does not reproduce the full study, its locus selection, all statistical tests or its longitudinal analyses.</p>
+<p><a href="https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/causality.ipynb">Open in Google Colab</a></p>
+<p>Run the first R cell. Continue when you see <strong>Ready — 5 input files</strong>. In a fresh runtime, run this cell again.</p>
+<div class="cell" data-outputid="cbebd51c-e157-4cba-e7ff-cdd762ac2442" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Base R only. An uploaded backup ZIP also works.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>archive <span class="ot">&lt;-</span> <span class="st">"causality_inputs.zip"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>url_data <span class="ot">&lt;-</span> <span class="st">"https://konstanzetan.github.io/ideg-2027-workshop-s2/data/causality_inputs.zip"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>root <span class="ot">&lt;-</span> <span class="st">"causality_data"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>keys <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"cis_meqtl"</span>, <span class="st">"bmi_gwas"</span>, <span class="st">"observational"</span>, <span class="st">"bmi_score"</span>, <span class="st">"score_methylation"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">file.path</span>(root, <span class="fu">paste0</span>(keys, <span class="st">".tsv"</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(archive)) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  tmp <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">".zip"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  status <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">download.file</span>(url_data, tmp, <span class="at">mode =</span> <span class="st">"wb"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">error =</span> <span class="cf">function</span>(e) 1L)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (status <span class="sc">!=</span> <span class="dv">0</span> <span class="sc">||</span> <span class="sc">!</span><span class="fu">file.copy</span>(tmp, archive))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"Download failed. Upload causality_inputs.zip in Files and rerun."</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlink</span>(tmp)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>entries <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">unzip</span>(archive, <span class="at">list =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>Name, <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">character</span>())</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">all</span>(paths <span class="sc">%in%</span> entries)) <span class="fu">stop</span>(<span class="st">"Check the ZIP. Delete a bad cached copy before retrying."</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span>(archive, <span class="at">files =</span> paths, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">file.exists</span>(paths)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">4</span>, <span class="at">width =</span> <span class="dv">90</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>teal <span class="ot">&lt;-</span> <span class="st">"#237B80"</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>navy <span class="ot">&lt;-</span> <span class="st">"#253E50"</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Ready — 5 input files"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(paths)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ready — 5 input files
+</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "causality_data/cis_meqtl.tsv"         "causality_data/bmi_gwas.tsv"         
+[3] "causality_data/observational.tsv"     "causality_data/bmi_score.tsv"        
+[5] "causality_data/score_methylation.tsv"</code></pre>
+</div>
+</div>
+</section>
+<section id="what-makes-a-genetic-instrument-useful" class="level2">
+<h2 class="anchored" data-anchor-id="what-makes-a-genetic-instrument-useful">1. What makes a genetic instrument useful?</h2>
+<p>Genotypes are established before adult BMI is measured. Adult weight gain cannot rewrite an inherited allele. This timing helps us investigate direction, but the genetic pathway still matters.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>Question to ask</th>
+<th>Example concern</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Relevance</td>
+<td>Does the instrument predict the proposed exposure?</td>
+<td>The SNP barely tracks methylation in blood.</td>
+</tr>
+<tr class="even">
+<td>Independence</td>
+<td>Is the instrument independent of common causes of exposure and outcome?</td>
+<td>Ancestry tracks both allele frequencies and environmental exposures.</td>
+</tr>
+<tr class="odd">
+<td>Exclusion restriction</td>
+<td>Does the instrument affect the outcome only through the proposed exposure?</td>
+<td>A nearby variant changes appetite through a separate pathway.</td>
+</tr>
+</tbody>
+</table>
+<p>The last example is <strong>horizontal pleiotropy</strong>. Even an excellent match between predicted and observed effects cannot exclude it.</p>
+<blockquote class="blockquote">
+<p><strong>Your turn — Trace a pathway</strong></p>
+<p>A variant changes both blood methylation and expression of a gene involved in appetite. If the expression change occurs independently of methylation, which assumption is threatened? What if methylation itself drives that expression change?</p>
+</blockquote>
+</section>
+<section id="read-the-five-input-tables" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-five-input-tables">2. Read the five input tables</h2>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>One row represents</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cis_meqtl.tsv</td>
+<td>Local SNP–CpG pair</td>
+<td>Methylation change per effect allele</td>
+</tr>
+<tr class="even">
+<td>bmi_gwas.tsv</td>
+<td>SNP from a BMI genome-wide association study</td>
+<td>BMI difference per effect allele</td>
+</tr>
+<tr class="odd">
+<td>observational.tsv</td>
+<td>CpG measured alongside BMI</td>
+<td>Two observational slopes, one per direction</td>
+</tr>
+<tr class="even">
+<td>bmi_score.tsv</td>
+<td>One precomputed weighted BMI GRS</td>
+<td>BMI difference per SD of the score</td>
+</tr>
+<tr class="odd">
+<td>score_methylation.tsv</td>
+<td>CpG tested against the GRS</td>
+<td>Methylation difference per SD of the score</td>
+</tr>
+</tbody>
+</table>
+<p>BMI is measured in kg/m². Methylation is a fraction from 0 to 1. A difference of 0.01 means <strong>one percentage point</strong>. Each SE describes uncertainty in the corresponding genetic association.</p>
+<div class="cell" data-outputid="09bf940e-b77f-4ddf-ea9c-7aaec1ef5874" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tables <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">lapply</span>(paths, read.delim, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>), keys)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(tables, nrow)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(tables, head, <span class="dv">2</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>mq <span class="ot">&lt;-</span> tables<span class="sc">$</span>cis_meqtl</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>gw <span class="ot">&lt;-</span> tables<span class="sc">$</span>bmi_gwas</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> tables<span class="sc">$</span>observational</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>grs <span class="ot">&lt;-</span> tables<span class="sc">$</span>bmi_score</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>gm <span class="ot">&lt;-</span> tables<span class="sc">$</span>score_methylation</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(mq<span class="sc">$</span>snp), <span class="sc">!</span><span class="fu">anyDuplicated</span>(gw<span class="sc">$</span>snp),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>          <span class="sc">!</span><span class="fu">anyDuplicated</span>(mq<span class="sc">$</span>cpg_id), <span class="sc">!</span><span class="fu">anyDuplicated</span>(obs<span class="sc">$</span>cpg_id),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>          <span class="sc">!</span><span class="fu">anyDuplicated</span>(gm<span class="sc">$</span>cpg_id), <span class="fu">setequal</span>(mq<span class="sc">$</span>snp, gw<span class="sc">$</span>snp),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>          <span class="fu">setequal</span>(obs<span class="sc">$</span>cpg_id, mq<span class="sc">$</span>cpg_id), <span class="fu">setequal</span>(obs<span class="sc">$</span>cpg_id, gm<span class="sc">$</span>cpg_id),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>          <span class="fu">nrow</span>(grs) <span class="sc">==</span> <span class="dv">1</span>, <span class="sc">!</span><span class="fu">any</span>(<span class="fu">vapply</span>(tables, anyNA, <span class="fu">logical</span>(<span class="dv">1</span>))))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.dl-inline {width: auto; margin:0; padding: 0}
+.dl-inline>dt, .dl-inline>dd {float: none; width: auto; display: inline-block}
+.dl-inline>dt::after {content: ":\0020"; padding-right: .5ex}
+.dl-inline>dt:not(:first-of-type) {padding-left: .5ex}
+</style><dl class="dl-inline"><dt>cis_meqtl</dt><dd>24</dd><dt>bmi_gwas</dt><dd>24</dd><dt>observational</dt><dd>24</dd><dt>bmi_score</dt><dd>1</dd><dt>score_methylation</dt><dd>24</dd></dl>
+</div>
+<div class="cell-output cell-output-display">
+
+<dl>
+    <dt>$cis_meqtl</dt>
+        <dd><table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 6</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">snp</th><th scope="col">ea</th><th scope="col">oa</th><th scope="col">beta_m</th><th scope="col">se_m</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>MR_CpG_001</td><td>simSNP_01</td><td>A</td><td>G</td><td>0.0400</td><td>0.005</td></tr>
+    <tr><th scope="row">2</th><td>MR_CpG_002</td><td>simSNP_02</td><td>A</td><td>G</td><td>0.0732</td><td>0.005</td></tr>
+</tbody>
+</table>
+</dd>
+    <dt>$bmi_gwas</dt>
+        <dd><table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 5</caption>
+<thead>
+    <tr><th></th><th scope="col">snp</th><th scope="col">ea</th><th scope="col">oa</th><th scope="col">beta_bmi</th><th scope="col">se_bmi</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>simSNP_01</td><td>A</td><td>G</td><td> 0.0400</td><td>0.065</td></tr>
+    <tr><th scope="row">2</th><td>simSNP_02</td><td>G</td><td>A</td><td>-0.0889</td><td>0.065</td></tr>
+</tbody>
+</table>
+</dd>
+    <dt>$observational</dt>
+        <dd><table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 3</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">bmi_on_m</th><th scope="col">m_on_bmi</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>MR_CpG_001</td><td> 15.00</td><td> 0.00500</td></tr>
+    <tr><th scope="row">2</th><td>MR_CpG_002</td><td>-18.13</td><td>-0.00863</td></tr>
+</tbody>
+</table>
+</dd>
+    <dt>$bmi_score</dt>
+        <dd><table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 1 × 3</caption>
+<thead>
+    <tr><th></th><th scope="col">score</th><th scope="col">bmi_per_grs</th><th scope="col">se</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>BMI_GRS</td><td>0.8</td><td>0.06</td></tr>
+</tbody>
+</table>
+</dd>
+    <dt>$score_methylation</dt>
+        <dd><table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 3</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">m_per_grs</th><th scope="col">se_m</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>MR_CpG_001</td><td> 0.003800</td><td>0.002</td></tr>
+    <tr><th scope="row">2</th><td>MR_CpG_002</td><td>-0.003512</td><td>0.002</td></tr>
+</tbody>
+</table>
+</dd>
+</dl>
+</div>
+</div>
+<section id="which-allele-is-being-counted" class="level3">
+<h3 class="anchored" data-anchor-id="which-allele-is-being-counted">2.1 Which allele is being counted?</h3>
+<p>The effect allele (ea) is the allele counted in the reported estimate. The other allele (oa) is the comparison. If one study counts A and another counts G at the same A/G variant, reverse the sign of one coefficient before comparing effects. The SE stays the same.</p>
+<p>The toy files contain only biallelic, same-strand variants on the same assumed build. Real analyses need additional checks for strand, ambiguous alleles, variant identity and ancestry.</p>
+<div class="cell" data-outputid="5290abb8-4713-43e2-fe95-692d1095871b" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">merge</span>(mq, gw, <span class="at">by =</span> <span class="st">"snp"</span>, <span class="at">suffixes =</span> <span class="fu">c</span>(<span class="st">"_m"</span>, <span class="st">"_b"</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>same <span class="ot">&lt;-</span> <span class="fu">with</span>(pairs, ea_m <span class="sc">==</span> ea_b <span class="sc">&amp;</span> oa_m <span class="sc">==</span> oa_b)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>flip <span class="ot">&lt;-</span> <span class="fu">with</span>(pairs, ea_m <span class="sc">==</span> oa_b <span class="sc">&amp;</span> oa_m <span class="sc">==</span> ea_b)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">xor</span>(same, flip)))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>pairs<span class="sc">$</span>flipped <span class="ot">&lt;-</span> flip</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>pairs<span class="sc">$</span>aligned_bmi <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(flip, <span class="sc">-</span>pairs<span class="sc">$</span>beta_bmi, pairs<span class="sc">$</span>beta_bmi)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(pairs<span class="sc">$</span>flipped)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pairs[, <span class="fu">c</span>(<span class="st">"snp"</span>,<span class="st">"ea_m"</span>,<span class="st">"ea_b"</span>,<span class="st">"beta_bmi"</span>,<span class="st">"aligned_bmi"</span>)], <span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>
+FALSE  TRUE 
+   18     6 </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 4 × 5</caption>
+<thead>
+    <tr><th></th><th scope="col">snp</th><th scope="col">ea_m</th><th scope="col">ea_b</th><th scope="col">beta_bmi</th><th scope="col">aligned_bmi</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>simSNP_01</td><td>A</td><td>A</td><td> 0.0400</td><td> 0.0400</td></tr>
+    <tr><th scope="row">2</th><td>simSNP_02</td><td>A</td><td>G</td><td>-0.0889</td><td> 0.0889</td></tr>
+    <tr><th scope="row">3</th><td>simSNP_03</td><td>A</td><td>A</td><td>-0.1432</td><td>-0.1432</td></tr>
+    <tr><th scope="row">4</th><td>simSNP_04</td><td>A</td><td>A</td><td> 0.0937</td><td> 0.0937</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Follow simSNP_02</strong></p>
+<p>Which allele is counted in the methylation file? What sign should the BMI coefficient have after alignment? Explain why changing the sign does not change anyone’s biology.</p>
+</blockquote>
+<div class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the row for simSNP_02 with subset(pairs, ...).</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your explanation as a comment.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="could-methylation-influence-bmi" class="level2">
+<h2 class="anchored" data-anchor-id="could-methylation-influence-bmi">3. Could methylation influence BMI?</h2>
+<section id="predict-the-effect-of-one-local-variant" class="level3">
+<h3 class="anchored" data-anchor-id="predict-the-effect-of-one-local-variant">3.1 Predict the effect of one local variant</h3>
+<p>For MR_CpG_001, each copy of the effect allele is associated with 0.04 higher methylation. The observational BMI slope is 15 kg/m² per full unit of methylation.</p>
+<p>If that entire slope reflected a causal effect of methylation on BMI, the expected BMI difference per allele would be <strong>0.04 × 15 = 0.60 kg/m²</strong>. Compare this with the BMI association measured directly in the GWAS.</p>
+<p>This product is a prediction under a hypothesis. It is different from a Wald ratio, which divides the observed genetic outcome association by the genetic exposure association to estimate an exposure effect under MR assumptions.</p>
+<div class="cell" data-outputid="23d13dc9-ecd2-4775-e367-f98e9a43685d" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">merge</span>(pairs, obs, <span class="at">by =</span> <span class="st">"cpg_id"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>expected <span class="ot">&lt;-</span> A<span class="sc">$</span>beta_m <span class="sc">*</span> A<span class="sc">$</span>bmi_on_m</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>observed <span class="ot">&lt;-</span> A<span class="sc">$</span>aligned_bmi</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>exposure_F <span class="ot">&lt;-</span> (A<span class="sc">$</span>beta_m <span class="sc">/</span> A<span class="sc">$</span>se_m)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>lo <span class="ot">&lt;-</span> A<span class="sc">$</span>observed <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> A<span class="sc">$</span>se_bmi</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>hi <span class="ot">&lt;-</span> A<span class="sc">$</span>observed <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> A<span class="sc">$</span>se_bmi</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>A[<span class="dv">1</span>, <span class="fu">c</span>(<span class="st">"cpg_id"</span>,<span class="st">"beta_m"</span>,<span class="st">"bmi_on_m"</span>,<span class="st">"expected"</span>,<span class="st">"observed"</span>,<span class="st">"lo"</span>,<span class="st">"hi"</span>)]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(A<span class="sc">$</span>exposure_F)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 1 × 7</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">beta_m</th><th scope="col">bmi_on_m</th><th scope="col">expected</th><th scope="col">observed</th><th scope="col">lo</th><th scope="col">hi</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>MR_CpG_001</td><td>0.04</td><td>15</td><td>0.6</td><td>0.04</td><td>-0.0874</td><td>0.1674</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>28.3024</li><li>214.3296</li></ol>
+</div>
+</div>
+<p>The approximate single-variant F statistic measures strength of association with the exposure. It cannot establish independence or exclude pleiotropy. The interval above describes only the observed effect. The predicted value also has uncertainty that our simplified tables do not fully capture.</p>
+</section>
+<section id="compare-all-24-sites" class="level3">
+<h3 class="anchored" data-anchor-id="compare-all-24-sites">3.2 Compare all 24 sites</h3>
+<p>Each dot represents one CpG and its local variant. Points on the dashed diagonal have equal predicted and observed effects. A point near zero on the vertical axis means the observed genetic association with BMI is small.</p>
+<div class="cell" data-outputid="8a026b57-c3d0-4c4e-e4e4-6adbb56fb73d" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plot_effects <span class="ot">&lt;-</span> <span class="cf">function</span>(d, title, units, <span class="at">factor_scale =</span> <span class="dv">1</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> d<span class="sc">$</span>expected <span class="sc">*</span> factor_scale</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> d<span class="sc">$</span>observed <span class="sc">*</span> factor_scale</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  lim <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">c</span>(x, y))) <span class="sc">*</span> <span class="fl">1.15</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(x, y, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span>lim, lim), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span>lim, lim), <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> teal, <span class="at">main =</span> title, <span class="at">xlab =</span> <span class="fu">paste</span>(<span class="st">"Predicted"</span>, units),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">ylab =</span> <span class="fu">paste</span>(<span class="st">"Observed"</span>, units))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"grey85"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">0</span>, <span class="at">b =</span> <span class="dv">1</span>, <span class="at">col =</span> navy, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">points</span>(x, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> teal)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_effects</span>(A, <span class="st">"A. Methylation to BMI"</span>, <span class="st">"BMI (kg/m² per allele)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="causality_files/figure-html/cell-7-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — One site or a general pattern?</strong></p>
+<p>Compare MR_CpG_001 with MR_CpG_008. Which is closer to the diagonal? Does the pattern across all sites resemble that particular point?</p>
+</blockquote>
+<div class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select rows from A using A$cpg_id %in% c("MR_CpG_001", "MR_CpG_008")</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare expected with observed.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="could-higher-bmi-change-methylation" class="level2">
+<h2 class="anchored" data-anchor-id="could-higher-bmi-change-methylation">4. Could higher BMI change methylation?</h2>
+<p>Now switch instruments. The <strong>same BMI genetic score</strong> is used for every CpG. In our simulated data, a one-SD higher GRS is associated with 0.8 kg/m² higher BMI.</p>
+<p>The observational slope at MR_CpG_001 is 0.005 methylation units per kg/m². Under the proposed pathway, the expected difference is <strong>0.8 × 0.005 = 0.004</strong>, or <strong>0.4 percentage points</strong> per SD of GRS.</p>
+<p>Use the regression of methylation on BMI here. Reversing the variables in a regression generally does not give the reciprocal of the original slope.</p>
+<div class="cell" data-outputid="e33a0076-b248-4d12-80ff-77a8f1936385" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">merge</span>(obs, gm, <span class="at">by =</span> <span class="st">"cpg_id"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>B<span class="sc">$</span>expected <span class="ot">&lt;-</span> grs<span class="sc">$</span>bmi_per_grs <span class="sc">*</span> B<span class="sc">$</span>m_on_bmi</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>B<span class="sc">$</span>observed <span class="ot">&lt;-</span> B<span class="sc">$</span>m_per_grs</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>B<span class="sc">$</span>lo <span class="ot">&lt;-</span> B<span class="sc">$</span>observed <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> B<span class="sc">$</span>se_m</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>B<span class="sc">$</span>hi <span class="ot">&lt;-</span> B<span class="sc">$</span>observed <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> B<span class="sc">$</span>se_m</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>B[<span class="dv">1</span>, <span class="fu">c</span>(<span class="st">"cpg_id"</span>,<span class="st">"m_on_bmi"</span>,<span class="st">"expected"</span>,<span class="st">"observed"</span>,<span class="st">"lo"</span>,<span class="st">"hi"</span>)]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_effects</span>(B, <span class="st">"B. BMI to blood methylation"</span>, <span class="st">"change (pp per SD of GRS)"</span>, <span class="dv">100</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 1 × 6</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">m_on_bmi</th><th scope="col">expected</th><th scope="col">observed</th><th scope="col">lo</th><th scope="col">hi</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">1</th><td>MR_CpG_001</td><td>0.005</td><td>0.004</td><td>0.0038</td><td>-0.00012</td><td>0.00772</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<p><img src="causality_files/figure-html/cell-9-output-2.png" class="img-fluid"></p>
+</div>
+</div>
+<p>Here <strong>pp</strong> means percentage points. Each dot is a different CpG tested against the same score.</p>
+<blockquote class="blockquote">
+<p><strong>Your turn — Read the units</strong></p>
+<p>Predict the methylation difference at MR_CpG_002 for one SD higher GRS. Convert it to percentage points. Is the observed change in the same direction?</p>
+</blockquote>
+<div class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find MR_CpG_002 in B. Multiply each fractional change by 100.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="compare-the-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="compare-the-evidence">5. Compare the evidence</h2>
+<p>We summarise the pattern across sites with Pearson correlation and its square. A high correlation measures whether points follow a common linear pattern. It does not guarantee agreement with the diagonal. Always inspect the sign and scale too.</p>
+<p>We also flag directly observed genetic associations using two-sided normal tests with a Bonferroni threshold of 0.05/24 separately in each direction. This teaching screen tests whether the observed association differs from zero. It does <strong>not</strong> test mediation, or whether predicted and observed estimates agree.</p>
+<div class="cell" data-outputid="f4b9d993-8a76-490b-8337-51d0f71424dd" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> <span class="cf">function</span>(d, se) {</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>p_observed <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(d<span class="sc">$</span>observed <span class="sc">/</span> se))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>flag <span class="ot">&lt;-</span> d<span class="sc">$</span>p_observed <span class="sc">&lt;</span> .<span class="dv">05</span> <span class="sc">/</span> <span class="fu">nrow</span>(d)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  d</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">screen</span>(A, A<span class="sc">$</span>se_bmi)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">screen</span>(B, B<span class="sc">$</span>se_m)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>describe <span class="ot">&lt;-</span> <span class="cf">function</span>(d, label) {</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  rho <span class="ot">&lt;-</span> <span class="fu">cor</span>(d<span class="sc">$</span>expected, d<span class="sc">$</span>observed)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">direction =</span> label, <span class="at">sites =</span> <span class="fu">nrow</span>(d), <span class="at">r =</span> rho,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">r_squared =</span> rho<span class="sc">^</span><span class="dv">2</span>, <span class="at">flagged =</span> <span class="fu">sum</span>(d<span class="sc">$</span>flag))</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>comparison <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">describe</span>(A, <span class="st">"Methylation to BMI"</span>),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">describe</span>(B, <span class="st">"BMI to methylation"</span>))</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>comparison</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"cpg_id"</span>,<span class="st">"expected"</span>,<span class="st">"observed"</span>,<span class="st">"p_observed"</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>A[A<span class="sc">$</span>flag, cols]</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>B[B<span class="sc">$</span>flag, cols]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 5</caption>
+<thead>
+    <tr><th scope="col">direction</th><th scope="col">sites</th><th scope="col">r</th><th scope="col">r_squared</th><th scope="col">flagged</th></tr>
+    <tr><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;int&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;int&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><td>Methylation to BMI</td><td>24</td><td>0.2521</td><td>0.06356</td><td>1</td></tr>
+    <tr><td>BMI to methylation</td><td>24</td><td>0.8623</td><td>0.74363</td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 1 × 4</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">expected</th><th scope="col">observed</th><th scope="col">p_observed</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">8</th><td>MR_CpG_008</td><td>-0.653</td><td>-0.6204</td><td>1.366e-21</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+
+<table class="dataframe table table-sm table-striped">
+<caption>A data.frame: 2 × 4</caption>
+<thead>
+    <tr><th></th><th scope="col">cpg_id</th><th scope="col">expected</th><th scope="col">observed</th><th scope="col">p_observed</th></tr>
+    <tr><th></th><th scope="col">&lt;chr&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+    <tr><th scope="row">3</th><td>MR_CpG_003</td><td>-0.005496</td><td>-0.006843</td><td>0.0006228</td></tr>
+    <tr><th scope="row">24</th><td>MR_CpG_024</td><td>-0.004512</td><td>-0.006247</td><td>0.0017871</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Your turn — Check sensitivity</strong></p>
+<p>Remove MR_CpG_008 from each table temporarily using subset(). Repeat describe() on both reduced tables. Does your conclusion depend on this one site? Why could a pattern across many markers be visible even when few individual tests pass the threshold?</p>
+</blockquote>
+<div class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example syntax. Remove the first # to run, then adapt for B.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># describe(subset(A, cpg_id != "MR_CpG_008"), "A without 008")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="return-to-wahl-et-al." class="level2">
+<h2 class="anchored" data-anchor-id="return-to-wahl-et-al.">6. Return to Wahl et al.</h2>
+<p>Compare the two plots with Figure 2A and 2B of <a href="https://doi.org/10.1038/nature20784">Wahl et al.</a>. The fictional IDs have no mapping to real genes.</p>
+<p><strong>Figure 2A.</strong> The authors highlighted cg26663590 at the NFATC2IP locus as a candidate for methylation influencing BMI. The region also contains SH2B1. Could a genetic effect on energy balance bypass the measured blood CpG?</p>
+<p><strong>Figure 2B.</strong> The authors reported R² = 0.65 across blood methylation markers. The GRS associations at ABCG1, KLHL18 and FTH1P20 passed their corrected threshold. The broader pattern supported adiposity influencing much of the methylation signal. The reported R² describes agreement in the pattern of genetic associations across markers. It is not the fraction of a person’s BMI explained by methylation.</p>
+<p><strong>Bring the three practicals together.</strong> At ABCG1, methylation was associated with BMI and predicted incident diabetes. If methylation is partly a consequence of adiposity, how could it still predict future diabetes?</p>
+<blockquote class="blockquote">
+<p><strong>Your turn — Write the conclusion</strong></p>
+<p>Give the direction best supported by the simulated panels, one caveat about an instrument, and one additional measurement or design you would use to investigate the biology. Explain why these analyses do not determine whether changing methylation prevents T2D.</p>
+</blockquote>
+</section>
+<section id="save-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="save-the-results">7. Save the results</h2>
+<p>Each direction file has one row per CpG. In A the units are kg/m² per allele. In B the exported estimates are methylation fractions per SD of GRS. Multiply by 100 to recover the plotted percentage points. The comparison file has one row per direction.</p>
+<div class="cell" data-outputid="e65ec21b-7964-4fba-9c88-3476d4db711b" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="st">"causality_results"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(out, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>save_table <span class="ot">&lt;-</span> <span class="cf">function</span>(d, file) {</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.table</span>(d, <span class="fu">file.path</span>(out, file), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>, <span class="at">quote =</span> <span class="cn">FALSE</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(A, <span class="st">"methylation_to_bmi.tsv"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(B, <span class="st">"bmi_to_methylation.tsv"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">save_table</span>(comparison, <span class="st">"direction_comparison.tsv"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(out)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'bmi_to_methylation.tsv'</li><li>'direction_comparison.tsv'</li><li>'methylation_to_bmi.tsv'</li></ol>
+</div>
+</div>
+<p>Download the three TSV files from the Colab Files panel if you wish to keep them after the session.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notebooks/prediction.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3. Prediction</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>
