@@ -1,0 +1,63 @@
+---
+title: "Before the workshop"
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+Please complete the following preparations before attending the
+workshop.
+
+## 1. Required reading
+
+Read the assigned research paper and familiarise yourself with its
+scientific motivation, overall study design and main findings.
+
+::: callout-note
+## Proposed reading
+
+Wahl et al. (2017). Epigenome-wide association study of body mass index,
+and the adverse outcomes of adiposity.
+
+*Final paper selection pending.*
+:::
+
+As you read, consider the following questions:
+
+-   What are the authors trying to establish?
+-   How do the different analyses contribute to the study?
+-   What conclusions can be drawn from the findings?
+
+## 2. Computing setup
+
+We will be using Google Colab to conduct hands-on exercises in R.
+Google Colab runs entirely in your web browser, so no local software
+installation is required.
+
+### Accessing Google Colab
+
+1. Ensure you can access Google Colab.
+2. Open the introductory R notebook.
+3. Run the example code to test your environment.
+
+[Access Google Colab](https://colab.research.google.com/){.btn .btn-primary}
+
+*The introductory notebook will be provided before the workshop.*
+
+### Practical datasets {#practical-data}
+
+All datasets required for the practical exercises will be
+automatically retrieved when you run the first code cell in
+each Google Colab notebook.
+
+*No advance download is required.*
+
+
+## 3. Submit your questions
+
+After reading the paper, submit any questions you would like us to
+discuss during the workshop.
+
+[Ask a question](https://www.slido.com)
+
+*The workshop-specific Q&A link will be provided later.*

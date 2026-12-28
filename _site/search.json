@@ -1,0 +1,128 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "From Diabetes-related Omics to Causality",
+    "section": "",
+    "text": "IDEG 2027 | Interactive Session Two"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "instructors.html",
+    "href": "instructors.html",
+    "title": "Meet the instructors",
+    "section": "",
+    "text": "Asst Prof Marie Loh is [position and affiliation].\nHer research focuses on [research interests]."
+  },
+  {
+    "objectID": "instructors.html#dr-konstanze-tan",
+    "href": "instructors.html#dr-konstanze-tan",
+    "title": "Meet the instructors",
+    "section": "Dr Konstanze Tan",
+    "text": "Dr Konstanze Tan\n\n Dr Konstanze Tan is a Research Fellow at the Lee Kong Chian School of Medicine, Nanyang Technological University, Singapore.\nHer research focuses on epigenomics, using computational methods to study how DNA methylation varies across individuals and relates to human health and disease."
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "From Diabetes-related Omics to Causality",
+    "section": "Welcome",
+    "text": "Welcome\nHow do we move from identifying molecular signatures of disease to understanding what causes disease?\nIn this workshop, we will explore this question through the critical appraisal of a published molecular epidemiology study and hands-on analytical exercises."
+  },
+  {
+    "objectID": "index.html#learning-objectives",
+    "href": "index.html#learning-objectives",
+    "title": "From Diabetes-related Omics to Causality",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of this workshop, participants should be able to:\n\nDistinguish association, prediction and causation.\nUnderstand how study design informs scientific inference.\nApply analytical approaches in molecular epidemiology.\nCritically evaluate evidence from published research."
+  },
+  {
+    "objectID": "index.html#workshop-approach",
+    "href": "index.html#workshop-approach",
+    "title": "From Diabetes-related Omics to Causality",
+    "section": "Workshop approach",
+    "text": "Workshop approach\nWe will begin by understanding the scientific narrative and study design of the selected paper, before exploring the analytical methods through practical exercises."
+  },
+  {
+    "objectID": "index.html#meet-the-instructors",
+    "href": "index.html#meet-the-instructors",
+    "title": "From Diabetes-related Omics to Causality",
+    "section": "Meet the instructors",
+    "text": "Meet the instructors\nLearn more about the instructors"
+  },
+  {
+    "objectID": "programme.html",
+    "href": "programme.html",
+    "title": "Programme",
+    "section": "",
+    "text": "Session\nTopic\nFormat\n\n\n\n\nOpening\nWelcome and introduction\nIntroduction\n\n\nPart I\nGuided paper critique\nDiscussion\n\n\nPart II\nAssociation testing\nR practical\n\n\n\nPrediction\nConcepts and practical\n\n\n\nCausation\nConcepts and practical\n\n\nPart III\nBringing it all together\nDiscussion and Q&A\n\n\n\nExact timings to be confirmed."
+  },
+  {
+    "objectID": "preparation.html",
+    "href": "preparation.html",
+    "title": "Before the workshop",
+    "section": "",
+    "text": "Please complete the following preparations before attending the workshop."
+  },
+  {
+    "objectID": "preparation.html#required-reading",
+    "href": "preparation.html#required-reading",
+    "title": "Before the workshop",
+    "section": "1. Required reading",
+    "text": "1. Required reading\nRead the assigned research paper and familiarise yourself with its scientific motivation, overall study design and main findings.\n\n\n\n\n\n\nProposed reading\n\n\n\nWahl et al. (2017). Epigenome-wide association study of body mass index, and the adverse outcomes of adiposity.\nFinal paper selection pending.\n\n\nAs you read, consider the following questions:\n\nWhat are the authors trying to establish?\nHow do the different analyses contribute to the study?\nWhat conclusions can be drawn from the findings?"
+  },
+  {
+    "objectID": "preparation.html#computing-setup",
+    "href": "preparation.html#computing-setup",
+    "title": "Before the workshop",
+    "section": "2. Computing setup",
+    "text": "2. Computing setup\nWe will be using Google Colab to conduct hands-on exercises in R. Google Colab runs entirely in your web browser, so no local software installation is required.\n\nAccessing Google Colab\n\nEnsure you can access Google Colab.\nOpen the introductory R notebook.\nRun the example code to test your environment.\n\nAccess Google Colab\nThe introductory notebook will be provided before the workshop.\n\n\nPractical datasets\nAll datasets required for the practical exercises will be automatically retrieved when you run the first code cell in each Google Colab notebook.\nNo advance download is required."
+  },
+  {
+    "objectID": "preparation.html#submit-your-questions",
+    "href": "preparation.html#submit-your-questions",
+    "title": "Before the workshop",
+    "section": "3. Submit your questions",
+    "text": "3. Submit your questions\nAfter reading the paper, submit any questions you would like us to discuss during the workshop.\nAsk a question\nThe workshop-specific Q&A link will be provided later."
+  },
+  {
+    "objectID": "paper-critique.html",
+    "href": "paper-critique.html",
+    "title": "1. Guided paper critique",
+    "section": "",
+    "text": "Wahl et al. (2017)\nEpigenome-wide association study of body mass index, and the adverse outcomes of adiposity.\nNature, 541, 81–86.\nRead the paper | Full text"
+  },
+  {
+    "objectID": "paper-critique.html#the-big-picture",
+    "href": "paper-critique.html#the-big-picture",
+    "title": "1. Guided paper critique",
+    "section": "The big picture",
+    "text": "The big picture\nAdiposity is associated with an increased risk of type 2 diabetes and other metabolic disorders.\nHowever, the molecular processes linking adiposity to these adverse outcomes are not fully understood.\nCan investigating variation in DNA methylation help us understand these relationships?"
+  },
+  {
+    "objectID": "paper-critique.html#study-design-at-a-glance",
+    "href": "paper-critique.html#study-design-at-a-glance",
+    "title": "1. Guided paper critique",
+    "section": "Study design at a glance",
+    "text": "Study design at a glance\n\n\n\n\nflowchart TD\n    A[\"Discovery EWAS (n = 5,387)\"]\n    B[\"Independent replication (n = 4,874)\"]\n    C[\"187 replicated loci\"]\n\n    A --> B\n    B --> C\n\n    C --> D[\"Causal direction\"]\n    C --> E[\"Biological relevance\"]\n    C --> F[\"Clinical relevance\"]\n\n    D --> G[\"Genetic and longitudinal analyses\"]\n    E --> H[\"Cross-tissue analyses, gene expression and pathways\"]\n    F --> I[\"Incident type 2 etes\"]\n\n    G --> J[\"Integrated interpretation\"]\n    H --> J\n    I --> J\n\n\n\n\n\n\n\n\nSimplified teaching schematic based on the study design described in Wahl et al. (2017), Extended Data Figure 1."
+  },
+  {
+    "objectID": "paper-critique.html#guided-discussion",
+    "href": "paper-critique.html#guided-discussion",
+    "title": "1. Guided paper critique",
+    "section": "Guided discussion",
+    "text": "Guided discussion\n\n1. Identifying associations\nWhat was the purpose of the discovery EWAS, and why was independent replication necessary?\nConsider:\n\nWhat was being measured in each participant?\nWhy were so many statistical tests required?\nWhat might confound the observed relationships?\nWhat does replication add to the evidence?\n\n\n\n\n\n\n\nDiscussion notes\n\n\n\n\n\nThe authors tested CpG methylation against BMI using regression models, followed by meta-analysis and independent replication.\nThe discovery analysis identified 278 significant CpGs across 207 loci. Subsequently, 187 sentinel markers met the replication criteria.\nReplication strengthens confidence in the association but does not establish causality.\n\n\n\n\n\n2. Establishing causal direction\nSuppose methylation at a C site is associated with BMI. What could explain this relationship?\nConsider:\n\nCould adiposity influence DNA methylation?\nCould DNA methylation influence adiposity?\nCould another factor influence both?\nHow could genetic data help distinguish these explanations?\n\n\n\n\n\n\n\nDiscussion notes\n\n\n\n\n\nThe genetic analyses supported BMI influencing methylation at most of the associated loci.\nConsider the assumptions underlying the genetic instruments, the possibility of pleiotropy, and whether longitudinal observations alone establish causality.\nRead Figures 2 and 3.\n\n\n\n\n\n3. Establishing biological relevance\nHow do we move from identifying statistically significant CpGs to understanding their biological significance?\nConsider:\n\nWhy did the authors investigate tissues other than blood?\nWhat does examining gene expression contribute?\nDoes a nearby gene necessarily represent the relevant biological target?\n\n::: {.callout-note collapse=“true”} ## Discussion notes\nPrediction and clinical relevance\nCan DNA methylation help identify individuals at increased risk of developing type 2 diabetes?\nConsider:\n\nWhy study incident rather than prevalent diabetes?\nWhat is the rationale for combining methylation markers into a risk score?\nDoes an association with future diabetes establish that methylation causes diabetes?\nWhat evidence would establish clinical usefulness?\n\n\n\n\n\n\n\nDiscussion notes\n\n\n\n\n\nThe methylation risk score was associated with future diabetes, including after adjustment for traditional risk factors.\nPredictive association is not equivalent to causation. Additional assessment of discrimination, calibration and external validity would help establish the score’s clinical utility.\nRead Figure 4."
+  },
+  {
+    "objectID": "paper-critique.html#from-paper-to-practical",
+    "href": "paper-critique.html#from-paper-to-practical",
+    "title": "1. Guided paper critique",
+    "section": "From paper to practical",
+    "text": "From paper to practical\nThe following modules will unpack three distinct analytical objectives illustrated by this study.\n\n\n\nObjective\nScientific question\n\n\n\n\nAssociation\nIs DNA methylation causal for BMI, or vice versa?\n\n\n\n\n\n\n\n\n\nKey takeaway\n\n\n\nAssociation, prediction and causation address different scientific questions. The strength of a study depends not only on its statistical results but also on whether its design supports the conclusions being drawn."
+  }
+]

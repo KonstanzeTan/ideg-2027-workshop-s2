@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: docs
+  resources: 
+    -data/ewas_inputs.zip
+
+website:
+  title: "IDEG 2027"
+
+  navbar:
+    background: primary
+    right:
+      - text: "Ask a question"
+        href: https://www.slido.com
+      - text: "NotebookLM"
+        href: https://notebooklm.google.com
+      - icon: github
+        href: https://github.com
+
+  search:
+    location: sidebar
+
+  sidebar:
+    style: docked
+    contents:
+      - section: "Workshop information"
+        contents:
+          - text: "Welcome"
+            href: index.qmd
+          - text: "Instructors"
+            href: instructors.qmd
+          - text: "Programme"
+            href: programme.qmd
+          - text: "Before the workshop"
+            href: preparation.qmd
+
+
+      - section: "Understanding the paper"
+        contents:
+          - text: "1. Guided paper critique"
+            href: paper-critique.qmd
+
+  page-navigation: true
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right
+
+editor: visual

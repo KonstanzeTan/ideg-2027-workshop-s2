@@ -1,0 +1,168 @@
+---
+title: "1. Guided paper critique"
+subtitle: "From molecular associations to biological and clinical insights"
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## The paper
+
+**Wahl et al. (2017)**
+
+Epigenome-wide association study of body mass index, and the adverse
+outcomes of adiposity.
+
+*Nature*, 541, 81--86.
+
+[Read the paper](https://doi.org/10.1038/nature20784) \| [Full
+text](https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/)
+
+## The big picture
+
+Adiposity is associated with an increased risk of type 2 diabetes and
+other metabolic disorders.
+
+However, the molecular processes linking adiposity to these adverse
+outcomes are not fully understood.
+
+Can investigating variation in DNA methylation help us understand these
+relationships?
+
+## Study design at a glance
+
+```{mermaid}
+flowchart TD
+    A["Discovery EWAS (n = 5,387)"]
+    B["Independent replication (n = 4,874)"]
+    C["187 replicated loci"]
+
+    A --> B
+    B --> C
+
+    C --> D["Causal direction"]
+    C --> E["Biological relevance"]
+    C --> F["Clinical relevance"]
+
+    D --> G["Genetic and longitudinal analyses"]
+    E --> H["Cross-tissue analyses, gene expression and pathways"]
+    F --> I["Incident type 2 etes"]
+
+    G --> J["Integrated interpretation"]
+    H --> J
+    I --> J
+```
+
+*Simplified teaching schematic based on the study design described in
+Wahl et al. (2017), Extended Data Figure 1.*
+
+## Guided discussion
+
+### 1. Identifying associations
+
+What was the purpose of the discovery EWAS, and why was independent
+replication necessary?
+
+Consider:
+
+-   What was being measured in each participant?
+-   Why were so many statistical tests required?
+-   What might confound the observed relationships?
+-   What does replication add to the evidence?
+
+::: {.callout-note collapse="true"}
+## Discussion notes
+
+The authors tested CpG methylation against BMI using regression models,
+followed by meta-analysis and independent replication.
+
+The discovery analysis identified 278 significant CpGs across 207 loci.
+Subsequently, 187 sentinel markers met the replication criteria.
+
+Replication strengthens confidence in the association but does not
+establish causality.
+:::
+
+### 2. Establishing causal direction
+
+Suppose methylation at a C site is associated with BMI. What could
+explain this relationship?
+
+Consider:
+
+-   Could adiposity influence DNA methylation?
+-   Could DNA methylation influence adiposity?
+-   Could another factor influence both?
+-   How could genetic data help distinguish these explanations?
+
+::: {.callout-note collapse="true"}
+## Discussion notes
+
+The genetic analyses supported BMI influencing methylation at most of
+the associated loci.
+
+Consider the assumptions underlying the genetic instruments, the
+possibility of pleiotropy, and whether longitudinal observations alone
+establish causality.
+
+Read Figures 2 and 3.
+:::
+
+### 3. Establishing biological relevance
+
+How do we move from identifying statistically significant CpGs to
+understanding their biological significance?
+
+Consider:
+
+-   Why did the authors investigate tissues other than blood?
+-   What does examining gene expression contribute?
+-   Does a nearby gene necessarily represent the relevant biological
+    target?
+
+::: {.callout-note collapse="true"} \## Discussion notes
+
+Prediction and clinical relevance
+
+Can DNA methylation help identify individuals at increased risk of
+developing type 2 diabetes?
+
+Consider:
+
+-   Why study incident rather than prevalent diabetes?
+-   What is the rationale for combining methylation markers into a risk
+    score?
+-   Does an association with future diabetes establish that methylation
+    causes diabetes?
+-   What evidence would establish clinical usefulness?
+
+::: {.callout-note collapse="true"}
+## Discussion notes
+
+The methylation risk score was associated with future diabetes,
+including after adjustment for traditional risk factors.
+
+Predictive association is not equivalent to causation. Additional
+assessment of discrimination, calibration and external validity would
+help establish the score's clinical utility.
+
+Read Figure 4.
+:::
+
+## From paper to practical
+
+The following modules will unpack three distinct analytical objectives
+illustrated by this study.
+
+| Objective   | Scientific question                               |
+|-------------|---------------------------------------------------|
+| Association | Is DNA methylation causal for BMI, or vice versa? |
+
+::: callout-important
+## Key takeaway
+
+Association, prediction and causation address different scientific
+questions. The strength of a study depends not only on its statistical
+results but also on whether its design supports the conclusions being
+drawn.
+:::

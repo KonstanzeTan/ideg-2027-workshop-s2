@@ -1,0 +1,35 @@
+---
+title: "From Diabetes-related Omics to Causality"
+subtitle: "Study design, analysis methods and paper critique in molecular epidemiology"
+---
+
+IDEG 2027 | Interactive Session Two
+
+## Welcome
+
+How do we move from identifying molecular signatures
+of disease to understanding what causes disease?
+
+In this workshop, we will explore this question through
+the critical appraisal of a published molecular
+epidemiology study and hands-on analytical exercises.
+
+## Learning objectives
+
+By the end of this workshop, participants should be
+able to:
+
+- Distinguish association, prediction and causation.
+- Understand how study design informs scientific inference.
+- Apply analytical approaches in molecular epidemiology.
+- Critically evaluate evidence from published research.
+
+## Workshop approach
+
+We will begin by understanding the scientific narrative
+and study design of the selected paper, before exploring
+the analytical methods through practical exercises.
+
+## Meet the instructors
+
+[Learn more about the instructors](instructors.qmd)

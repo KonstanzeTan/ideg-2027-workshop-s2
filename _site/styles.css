@@ -1,0 +1,30 @@
+/* Instructor profile section */
+.instructor-profile {
+  display: flow-root;
+  margin-bottom: 25px;
+}
+
+/* Circular instructor headshot */
+.instructor-photo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  float: left;
+  margin: 0 24px 12px 0;
+}
+
+/* Separate top-level sidebar sections */
+.sidebar-menu-container > ul > .sidebar-item-section
++ .sidebar-item-section {
+  border-top: 1px solid #d9dfe3;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+/* Top-level sidebar section headings */
+.sidebar-menu-container > ul > .sidebar-item-section
+> .sidebar-item-container {
+  font-weight: 600;
+}

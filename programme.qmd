@@ -1,0 +1,17 @@
+---
+title: "Programme"
+subtitle: "From understanding the paper to interpreting the evidence"
+---
+
+## Workshop schedule
+
+| Session | Topic | Format |
+|---------|-------|--------|
+| Opening | Welcome and introduction | Introduction |
+| Part I | Guided paper critique | Discussion |
+| Part II | Association testing | R practical |
+| | Prediction | Concepts and practical |
+| | Causation | Concepts and practical |
+| Part III | Bringing it all together | Discussion and Q&A |
+
+*Exact timings to be confirmed.*

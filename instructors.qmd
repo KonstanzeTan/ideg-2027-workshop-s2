@@ -1,0 +1,23 @@
+---
+title: "Meet the instructors"
+---
+
+## Asst Prof Marie Loh
+
+::: {.instructor-profile}
+
+![](images/marie.jpg){.instructor-photo fig-alt="Marie Shia"} **Asst Prof Marie Loh** is [position and affiliation].
+
+Her research focuses on [research interests].
+
+:::
+
+## Dr Konstanze Tan
+
+::: {.instructor-profile}
+
+![](images/konstanze.jpg){.instructor-photo fig-alt="Konstanze Tan"} **Dr Konstanze Tan** is a Research Fellow at the Lee Kong Chian School of Medicine, Nanyang Technological University, Singapore.
+
+Her research focuses on epigenomics, using computational methods to study how DNA methylation varies across individuals and relates to human health and disease.
+
+:::
