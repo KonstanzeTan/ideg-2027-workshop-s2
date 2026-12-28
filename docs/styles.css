@@ -28,3 +28,59 @@
 > .sidebar-item-container {
   font-weight: 600;
 }
+
+/* ===================================================
+   GOOGLE COLAB BUTTON
+   =================================================== */
+
+main a[href^="https://colab.research.google.com/github/"] {
+  display: inline-block;
+  background-color: #2780e3;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effect */
+
+main a[href^="https://colab.research.google.com/github/"]:hover {
+  background-color: #1967bd;
+  color: white;
+  text-decoration: none;
+}
+
+/* ===================================================
+   PRACTICAL TEACHING CALLOUTS
+   =================================================== */
+
+main:has(a[href^="https://colab.research.google.com/github/"])
+blockquote {
+  background-color: #f0f6fc;
+  border-left: 4px solid #2780e3;
+  border-radius: 4px;
+  padding: 16px 22px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  color: #343a40;
+  font-size: 1rem;
+}
+
+main:has(a[href^="https://colab.research.google.com/github/"])
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+main:has(a[href^="https://colab.research.google.com/github/"])
+blockquote strong:first-child {
+  color: #195b9b;
+}
+
+
+
+

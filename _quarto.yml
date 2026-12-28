@@ -39,6 +39,11 @@ website:
         contents:
           - text: "1. Guided paper critique"
             href: paper-critique.qmd
+            
+      - section: "Concepts & practicals"
+        contents: 
+          - text: "2. Association testing"
+            href: notebooks/association.ipynb
 
   page-navigation: true
 
