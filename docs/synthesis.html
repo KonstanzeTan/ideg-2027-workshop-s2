@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.335">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>IDEG 2027 - 5. Synthesis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./resources.html" rel="next">
+<link href="./notebooks/causality.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">IDEG 2027</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.slido.com">
+ <span class="menu-text">Ask a question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://notebooklm.google.com">
+ <span class="menu-text">NotebookLM</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com"><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+    <div class="container-fluid d-flex justify-content-between">
+      <h1 class="quarto-secondary-nav-title">5. Synthesis</h1>
+      <button type="button" class="quarto-btn-toggle btn" aria-label="Show secondary navigation">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse sidebar-navigation docked overflow-auto">
+      <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">Workshop information</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">Welcome</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instructors.html" class="sidebar-item-text sidebar-link">Instructors</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./programme.html" class="sidebar-item-text sidebar-link">Programme</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preparation.html" class="sidebar-item-text sidebar-link">Before the workshop</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">Understanding the paper</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./paper-critique.html" class="sidebar-item-text sidebar-link">1. Guided paper critique</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">Concepts &amp; practicals</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/association.html" class="sidebar-item-text sidebar-link">2. Association testing</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/prediction.html" class="sidebar-item-text sidebar-link">3. Prediction</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/causality.html" class="sidebar-item-text sidebar-link">4. Causality</a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-expanded="true">Wrapping up</a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-expanded="true">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./synthesis.html" class="sidebar-item-text sidebar-link active">5. Synthesis</a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">Further learning</a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#return-to-the-paper" id="toc-return-to-the-paper" class="nav-link active" data-scroll-target="#return-to-the-paper">Return to the paper</a></li>
+  <li><a href="#three-questions-one-study" id="toc-three-questions-one-study" class="nav-link" data-scroll-target="#three-questions-one-study">Three questions, one study</a></li>
+  <li><a href="#follow-one-locus-through-the-paper" id="toc-follow-one-locus-through-the-paper" class="nav-link" data-scroll-target="#follow-one-locus-through-the-paper">Follow one locus through the paper</a></li>
+  <li><a href="#put-the-evidence-together" id="toc-put-the-evidence-together" class="nav-link" data-scroll-target="#put-the-evidence-together">Put the evidence together</a></li>
+  <li><a href="#apply-it-to-your-own-research" id="toc-apply-it-to-your-own-research" class="nav-link" data-scroll-target="#apply-it-to-your-own-research">Apply it to your own research</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">5. Synthesis</h1>
+<p class="subtitle lead">What can blood DNA methylation tell us about diabetes?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<section id="return-to-the-paper" class="level2">
+<h2 class="anchored" data-anchor-id="return-to-the-paper">Return to the paper</h2>
+<p>Imagine that a methylation marker measured in blood today helps identify who will develop type 2 diabetes over the next five years. You then learn that the marker may itself be a consequence of adiposity.</p>
+<p><strong>Does that change how useful the marker is for prediction? Does it change whether you would target it to prevent diabetes?</strong></p>
+<p>Return to your notes from the <a href="./paper-critique.html">guided paper critique</a>. Choose one conclusion you would now phrase differently.</p>
+</section>
+<section id="three-questions-one-study" class="level2">
+<h2 class="anchored" data-anchor-id="three-questions-one-study">Three questions, one study</h2>
+<table class="table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What we measured</th>
+<th>What the analysis can tell us</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./notebooks/association.html">Association</a></td>
+<td>Blood methylation and BMI at the same visit</td>
+<td>Which CpGs vary with BMI across people</td>
+</tr>
+<tr class="even">
+<td><a href="./notebooks/prediction.html">Prediction</a></td>
+<td>Baseline clinical and methylation measurements, followed by new diabetes diagnoses</td>
+<td>Whether methylation improves estimates of future risk</td>
+</tr>
+<tr class="odd">
+<td><a href="./notebooks/causality.html">Causal inference</a></td>
+<td>Genetic associations with methylation and BMI</td>
+<td>Which direction of influence is more consistent with the evidence, given the instrument assumptions</td>
+</tr>
+</tbody>
+</table>
+<p>Notice how <strong>BMI changes roles</strong>. It was the outcome in the association model, a predictor in the diabetes model and an exposure in one direction of the genetic analysis. The scientific question determines where a variable belongs.</p>
+</section>
+<section id="follow-one-locus-through-the-paper" class="level2">
+<h2 class="anchored" data-anchor-id="follow-one-locus-through-the-paper">Follow one locus through the paper</h2>
+<p>Find <strong>ABCG1</strong> in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/">Wahl et al.&nbsp;(2017)</a>. This example comes from the publication. The workshop CpGs were simulated.</p>
+<section id="association" class="level3">
+<h3 class="anchored" data-anchor-id="association">Association</h3>
+<p>The authors identified a blood methylation signal at ABCG1 among the BMI-associated loci. Replication strengthens confidence that the relationship is reproducible. Which direction of influence could still explain it?</p>
+</section>
+<section id="prediction" class="level3">
+<h3 class="anchored" data-anchor-id="prediction">Prediction</h3>
+<p>Among the BMI-associated markers tested for incident diabetes, the strongest association was at ABCG1. The authors then combined information across markers into a methylation risk score. Look at Figure 4. What does comparing score groups within categories of adiposity add?</p>
+</section>
+<section id="causal-inference" class="level3">
+<h3 class="anchored" data-anchor-id="causal-inference">Causal inference</h3>
+<p>In Figure 2B, the genetic score for BMI was associated with methylation at ABCG1. This finding supports a pathway from adiposity to methylation, subject to the assumptions behind the genetic instrument.</p>
+<div class="callout-note callout callout-style-default callout-captioned">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-caption-container flex-fill">
+How can these results coexist?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A blood marker may record earlier metabolic changes that also influence future diabetes risk. It could help identify higher-risk individuals even if changing the marker itself would have no effect on diabetes.</p>
+<p>The genetic analysis examined <strong>BMI and methylation</strong>. It did not directly test whether changing methylation would prevent diabetes.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="put-the-evidence-together" class="level2">
+<h2 class="anchored" data-anchor-id="put-the-evidence-together">Put the evidence together</h2>
+<section id="would-you-add-a-methylation-assay" class="level3">
+<h3 class="anchored" data-anchor-id="would-you-add-a-methylation-assay">Would you add a methylation assay?</h3>
+<p>In the simulated prediction practical, five-year diabetes incidence rose from <strong>3.6%</strong> in the lowest score group to <strong>72.9%</strong> in the highest. Yet adding methylation to age, sex and BMI increased the validation AUC from <strong>0.861 to 0.875</strong>.</p>
+<p>Discuss with a partner why the improvement in ranking was relatively small. What would you want to know before recommending the assay?</p>
+<div class="callout-tip callout callout-style-default callout-captioned">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-caption-container flex-fill">
+Compare your reasoning
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The first comparison groups people by methylation score alone. The second asks how much information the score adds once age, sex and BMI are known. We selected these CpGs because they track BMI, so some overlap is expected.</p>
+<p>In the highest score group, the model predicted about 63% on average while about 73% developed diabetes. Before recommending an assay, examine calibration in a new population and ask whether the additional information changes decisions at a meaningful threshold.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="rewrite-the-headline" class="level3">
+<h3 class="anchored" data-anchor-id="rewrite-the-headline">Rewrite the headline</h3>
+<blockquote class="blockquote">
+<p>Changing DNA methylation in blood could prevent type 2 diabetes.</p>
+</blockquote>
+<p>Replace the headline with a claim you could defend using the paper. Identify one additional study you would need to support the original claim.</p>
+<div class="callout-tip callout callout-style-default callout-captioned">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-caption-container flex-fill">
+One possible revision
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Blood methylation markers associated with BMI help identify people at higher risk of developing type 2 diabetes.</strong></p>
+<p>A prevention claim would require evidence about the effect of changing methylation on diabetes itself. A useful first step would be to investigate whether methylation at a specific site influences a relevant biological process in the tissue of interest.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="apply-it-to-your-own-research" class="level2">
+<h2 class="anchored" data-anchor-id="apply-it-to-your-own-research">Apply it to your own research</h2>
+<p>Choose a marker from your own work. Write one sentence for each prompt.</p>
+<ol type="1">
+<li>The strongest claim my current data support is …</li>
+<li>An alternative explanation I still need to consider is …</li>
+<li>The next measurement or analysis that would help distinguish these explanations is …</li>
+</ol>
+<p><a href="./resources.html" class="btn btn-primary">Further learning</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./notebooks/causality.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4. Causality</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./resources.html" class="pagination-link">
+        <span class="nav-page-text">Further learning</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>

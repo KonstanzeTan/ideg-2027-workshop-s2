@@ -1,0 +1,93 @@
+---
+title: "Further learning"
+subtitle: "Papers, practical exercises and guides for your next study"
+toc: true
+toc-depth: 2
+---
+
+## Read the papers together
+
+Start with the study that asks directly about diabetes. Then consider how the question changes when the starting point is adiposity.
+
+### Chambers et al. (2015)
+
+**Blood DNA methylation and incident type 2 diabetes**  
+*The Lancet Diabetes & Endocrinology*
+
+This nested case-control study examined baseline blood methylation and subsequent diabetes in Indian Asian and European participants. Sketch the timeline from blood collection to diagnosis. What can the timing establish, and what uncertainty remains about early metabolic changes?
+
+[Read the study on PubMed](https://pubmed.ncbi.nlm.nih.gov/26095709/){.btn .btn-outline-primary}
+
+### Wahl et al. (2017)
+
+**Epigenome-wide association study of body mass index, and the adverse outcomes of adiposity**  
+*Nature*
+
+Begin with Extended Data Figure 1 to trace the study design. Then compare Figure 2 with Figure 4. Write down the outcome for each analysis before reading the authors’ interpretation.
+
+[Read the full paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/){.btn .btn-outline-primary}
+
+::: {.callout-note}
+## A question for your next journal club
+
+What changes when researchers start by selecting CpGs associated with BMI instead of screening for markers of future diabetes? Consider which biological pathways each approach might miss.
+:::
+
+## Revisit the practicals
+
+Choose **Worked example** to see the results or **Open in Google Colab** to run the analysis yourself. In a fresh Colab session, run the first R cell to retrieve the simulated data. The ZIP links are backups.
+
+### Association testing
+
+Revisit the change in the estimate for CpG_005 after age adjustment. Explain the difference to a colleague without using a P-value.
+
+[Worked example](notebooks/association.ipynb){.btn .btn-outline-primary} [Open in Google Colab](https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/association.ipynb)
+
+[Download association data](data/ewas_inputs.zip)
+
+### Prediction
+
+Find two people with similar BMI and different methylation scores. Compare how much their estimated probabilities change when the four CpGs enter the model.
+
+[Worked example](notebooks/prediction.ipynb){.btn .btn-outline-primary} [Open in Google Colab](https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/prediction.ipynb)
+
+[Download prediction data](data/prediction_inputs.zip)
+
+### Causal inference
+
+Remove MR_CpG_008 and redraw both plots. Does the pattern across the remaining sites change your conclusion?
+
+[Worked example](notebooks/causality.ipynb){.btn .btn-outline-primary} [Open in Google Colab](https://colab.research.google.com/github/KonstanzeTan/ideg-2027-workshop-s2/blob/main/_colab/causality.ipynb)
+
+[Download causal inference data](data/causality_inputs.zip)
+
+## Take the next step
+
+### Start with raw methylation data
+
+[Bioconductor · Methylation array analysis](https://www.bioconductor.org/packages/release/workflows/html/methylationArrayAnalysis.html)
+
+Our EWAS exercise began with processed beta values. Follow the workflow vignette through sample quality assessment and normalisation. Identify which checks you would want documented before accepting a processed matrix.
+
+### Evaluate a prediction paper
+
+[TRIPOD+AI · Reporting clinical prediction models](https://www.bmj.com/content/385/bmj-2023-078378)
+
+Use the reporting checklist to locate the target population, intended use and evaluation data. Check whether the authors report both discrimination and calibration. The guidance also covers regression models.
+
+### Critique a Mendelian randomisation study
+
+[STROBE-MR · Reporting Mendelian randomisation studies](https://www.strobe-mr.org/)
+
+Choose one instrument. Find where the authors justify its relevance, discuss possible alternative pathways and test how sensitive the findings are to their assumptions.
+
+## Keep a reading note
+
+For the next paper you read, copy these four prompts into your notes.
+
+- **Question** — What exactly are the authors trying to establish?
+- **Design** — Who was measured, in which tissue and at what time?
+- **Evidence** — Which figure or table most directly answers the question?
+- **Limit** — What plausible explanation remains?
+
+[Return to synthesis](synthesis.qmd){.btn .btn-outline-primary}

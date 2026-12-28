@@ -1,0 +1,88 @@
+---
+title: "5. Synthesis"
+subtitle: "What can blood DNA methylation tell us about diabetes?"
+toc: true
+toc-depth: 2
+---
+
+## Return to the paper
+
+Imagine that a methylation marker measured in blood today helps identify who will develop type 2 diabetes over the next five years. You then learn that the marker may itself be a consequence of adiposity.
+
+**Does that change how useful the marker is for prediction? Does it change whether you would target it to prevent diabetes?**
+
+Return to your notes from the [guided paper critique](paper-critique.qmd). Choose one conclusion you would now phrase differently.
+
+## Three questions, one study
+
+| Question | What we measured | What the analysis can tell us |
+|---|---|---|
+| [Association](notebooks/association.ipynb) | Blood methylation and BMI at the same visit | Which CpGs vary with BMI across people |
+| [Prediction](notebooks/prediction.ipynb) | Baseline clinical and methylation measurements, followed by new diabetes diagnoses | Whether methylation improves estimates of future risk |
+| [Causal inference](notebooks/causality.ipynb) | Genetic associations with methylation and BMI | Which direction of influence is more consistent with the evidence, given the instrument assumptions |
+
+Notice how **BMI changes roles**. It was the outcome in the association model, a predictor in the diabetes model and an exposure in one direction of the genetic analysis. The scientific question determines where a variable belongs.
+
+## Follow one locus through the paper
+
+Find **ABCG1** in [Wahl et al. (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5570525/). This example comes from the publication. The workshop CpGs were simulated.
+
+### Association
+
+The authors identified a blood methylation signal at ABCG1 among the BMI-associated loci. Replication strengthens confidence that the relationship is reproducible. Which direction of influence could still explain it?
+
+### Prediction
+
+Among the BMI-associated markers tested for incident diabetes, the strongest association was at ABCG1. The authors then combined information across markers into a methylation risk score. Look at Figure 4. What does comparing score groups within categories of adiposity add?
+
+### Causal inference
+
+In Figure 2B, the genetic score for BMI was associated with methylation at ABCG1. This finding supports a pathway from adiposity to methylation, subject to the assumptions behind the genetic instrument.
+
+::: {.callout-note}
+## How can these results coexist?
+
+A blood marker may record earlier metabolic changes that also influence future diabetes risk. It could help identify higher-risk individuals even if changing the marker itself would have no effect on diabetes.
+
+The genetic analysis examined **BMI and methylation**. It did not directly test whether changing methylation would prevent diabetes.
+:::
+
+## Put the evidence together
+
+### Would you add a methylation assay?
+
+In the simulated prediction practical, five-year diabetes incidence rose from **3.6%** in the lowest score group to **72.9%** in the highest. Yet adding methylation to age, sex and BMI increased the validation AUC from **0.861 to 0.875**.
+
+Discuss with a partner why the improvement in ranking was relatively small. What would you want to know before recommending the assay?
+
+::: {.callout-tip collapse="true"}
+## Compare your reasoning
+
+The first comparison groups people by methylation score alone. The second asks how much information the score adds once age, sex and BMI are known. We selected these CpGs because they track BMI, so some overlap is expected.
+
+In the highest score group, the model predicted about 63% on average while about 73% developed diabetes. Before recommending an assay, examine calibration in a new population and ask whether the additional information changes decisions at a meaningful threshold.
+:::
+
+### Rewrite the headline
+
+> Changing DNA methylation in blood could prevent type 2 diabetes.
+
+Replace the headline with a claim you could defend using the paper. Identify one additional study you would need to support the original claim.
+
+::: {.callout-tip collapse="true"}
+## One possible revision
+
+**Blood methylation markers associated with BMI help identify people at higher risk of developing type 2 diabetes.**
+
+A prevention claim would require evidence about the effect of changing methylation on diabetes itself. A useful first step would be to investigate whether methylation at a specific site influences a relevant biological process in the tissue of interest.
+:::
+
+## Apply it to your own research
+
+Choose a marker from your own work. Write one sentence for each prompt.
+
+1. The strongest claim my current data support is …
+2. An alternative explanation I still need to consider is …
+3. The next measurement or analysis that would help distinguish these explanations is …
+
+[Further learning](resources.qmd){.btn .btn-primary}

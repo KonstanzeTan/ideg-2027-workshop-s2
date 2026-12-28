@@ -51,6 +51,13 @@ website:
           - text: "4. Causality"
             href: notebooks/causality.ipynb
             
+      - section: "Wrapping up"
+        contents: 
+          - text: "5. Synthesis"
+            href: "synthesis.qmd"
+          - text: "Further learning"
+            href: "resources.qmd"
+            
   page-navigation: true
 
 format:
